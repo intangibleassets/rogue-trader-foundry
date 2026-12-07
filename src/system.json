@@ -80,7 +80,7 @@
   "license": "LICENSE.txt",
   "url": "https://github.com/intangibleassets/rogue-trader-foundry",
   "manifest": "https://github.com/intangibleassets/rogue-trader-foundry/releases/latest/download/system.json",
-  "download": "https://github.com/intangibleassets/rogue-trader-foundry/releases/download/v0.1.1/rogue-trader.zip",
+  "download": "https://github.com/intangibleassets/rogue-trader-foundry/releases/download/0.1.1/rogue-trader.zip",
   "bugs": "https://github.com/intangibleassets/rogue-trader-foundry/issues",
   "readme": "https://github.com/intangibleassets/rogue-trader-foundry#readme"
 }
