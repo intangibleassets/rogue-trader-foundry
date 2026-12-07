@@ -1,0 +1,6 @@
+<div class="rt-panel rt-grid-col-6">
+    <h1 class="rt-panel__header">{{#if descriptionTitle}}{{descriptionTitle}}{{else}}Description{{/if}}</h1>
+    <div class="rt-description-editor">
+        {{editor enrichedDescription target="system.description" button=true editable=editable engine="prosemirror"}}
+    </div>
+</div>

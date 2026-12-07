@@ -1,0 +1,16 @@
+import { ExplorerSheet } from './explorer-sheet.mjs';
+
+export class NpcSheet extends ExplorerSheet {
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            width: 1000,
+            height: 750,
+            resizable: true,
+            tabs: [{ navSelector: '.rt-navigation', contentSelector: '.rt-body', initial: 'main' }],
+        });
+    }
+
+    get template() {
+        return `systems/rogue-trader/templates/actor/actor-npc-sheet.hbs`;
+    }
+}

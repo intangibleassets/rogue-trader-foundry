@@ -1,0 +1,107 @@
+{{rtlog this}}
+<div class="rt-wrapper">
+    <form class="rt-actor" autocomplete="off">
+        <div class="rt-header rt-grid-col-6 rt-panel">
+            <div class="rt-header__info">
+                <div class="rt-header__logo rt-header__item-wrapper--span-4">
+                    <img class="rt-header__logo-image" src="{{actor.img}}" data-edit="img" alt="{{actor.name}}" title="{{actor.name}}" />
+                </div>
+                <div class="rt-header__item-wrapper--span-2">
+                    <span class="rt-header__title">Name</span>
+                    <input class="rt-header__input" name="name" type="text" value="{{actor.name}}" />
+                </div>
+                <div class="rt-header__item-wrapper--span-2">
+                    <span class="rt-header__title">Career</span>
+                    <span class="rt-header__input">{{#if career}}{{career.name}}{{else}}&ndash;{{/if}}</span>
+                </div>
+                <div class="rt-header__item-wrapper--span-2">
+                    <span class="rt-header__title">Rank</span>
+                    <span class="rt-header__input">{{actor.system.experience.rank}} ({{actor.system.experience.available}} XP unspent)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="rt-navigation" data-group="primary">
+            <label class="rt-navigation__item rt-navigation__item-left">
+                <a class="item" data-tab="combat" data-group="primary">combat</a>
+            </label>
+            <label class="rt-navigation__item">
+                <a class="item" data-tab="main" data-group="primary">main</a>
+            </label>
+            <label class="rt-navigation__item">
+                <a class="item" data-tab="bio" data-group="primary">bio</a>
+            </label>
+            <label class="rt-navigation__item">
+                <a class="item" data-tab="gear" data-group="primary">gear</a>
+            </label>
+            <label class="rt-navigation__item">
+                <a class="item" data-tab="psychic" data-group="primary">psychic powers</a>
+            </label>
+            <label class="rt-navigation__item">
+                <a class="item" data-tab="advances" data-group="primary">advances</a>
+            </label>
+            <label class="rt-navigation__item">
+                <a class="item" data-tab="social" data-group="primary">social</a>
+            </label>
+        </div>
+
+        <section class="rt-body">
+            <div class="tab" data-group="primary" data-tab="combat">
+                {{> systems/rogue-trader/templates/actor/panel/wounds-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/fatigue-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/fate-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/armour-display-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/combat-controls-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/initiative-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/characteristic-roller-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/movement-panel.hbs}}
+                {{> systems/rogue-trader/templates/shared/active-effects-panel.hbs span=2}}
+
+            </div>
+            <div class="tab" data-group="primary" data-tab="main">
+                {{> systems/rogue-trader/templates/actor/panel/characteristic-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/trait-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/skills-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/skills-specialist-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/talent-panel.hbs}}
+            </div>
+            <div class="tab" data-group="primary" data-tab="bio">
+                <div class="rt-panel rt-grid-col-6">
+                    <div class="rt-header__info">
+                        <h1 class="rt-panel__header rt-grid-col-4">Biography</h1>
+                        {{#each actor.bio}}
+                            {{> systems/rogue-trader/templates/actor/partial/character-field.hbs key=@key value=this options=(getBioOptions @key)}}
+                        {{/each}}
+                    </div>
+                </div>
+            </div>
+            <div class="tab" data-group="primary" data-tab="gear">
+                {{> systems/rogue-trader/templates/actor/panel/weapon-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/encumbrance-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/armour-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/storage-location-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/cybernetic-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/backpack-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/force-field-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/gear-panel.hbs}}
+            </div>
+            <div class="tab" data-group="primary" data-tab="psychic">
+                {{> systems/rogue-trader/templates/actor/panel/psychic-powers-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/psy-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/navigator-panel.hbs}}
+            </div>
+            <div class="tab" data-group="primary" data-tab="advances">
+                {{> systems/rogue-trader/templates/actor/panel/corruption-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/origin-path-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/experience-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/insanity-panel.hbs}}
+            </div>
+            <div class="tab" data-group="primary" data-tab="social">
+                {{> systems/rogue-trader/templates/actor/panel/journal-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/peer-panel.hbs}}
+                {{> systems/rogue-trader/templates/actor/panel/enemy-panel.hbs}}
+            </div>
+        </section>
+    </form>
+</div>
+

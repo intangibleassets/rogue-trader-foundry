@@ -1,0 +1,288 @@
+<div class="rt-wrapper">
+    <form class="rt-actor rt-dynasty" autocomplete="off">
+        <div class="rt-header rt-grid-col-6 rt-panel">
+            <div class="rt-header__info">
+                <div class="rt-header__logo rt-header__item-wrapper--span-4">
+                    <img class="rt-header__logo-image" src="{{actor.img}}" data-edit="img" alt="{{actor.name}}" title="{{actor.name}}" />
+                </div>
+                <div class="rt-header__item-wrapper--span-2">
+                    <span class="rt-header__title">Dynasty</span>
+                    <input class="rt-header__input" name="name" type="text" value="{{actor.name}}" />
+                </div>
+                <div class="rt-header__item-wrapper--span-2">
+                    <span class="rt-header__title">Warrant Holder</span>
+                    <input class="rt-header__input" name="system.warrantHolder" type="text" value="{{system.warrantHolder}}" />
+                </div>
+                <div class="rt-header__item-wrapper--span-2">
+                    <span class="rt-header__title">Explorers</span>
+                    <span class="rt-header__input">{{#if explorers.length}}{{#each explorers}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}{{else}}none linked{{/if}}</span>
+                    <a class="dynasty-link-explorers" title="Link your explorers to this dynasty">link mine</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Profit Factor</h1>
+            <div class="rt-table--border rt-dynastypftable--border">
+                <div class="table-row">
+                    <div class="table-cell">Current</div>
+                    <div class="table-cell table-cell--highlight"><span class="display">{{system.profitFactor.total}}</span>{{#if system.colonyValue}} ({{system.profitFactor.current}} + {{system.colonyValue}} colonies){{/if}}</div>
+                    <div class="table-cell">Starting</div>
+                    <div class="table-cell"><input name="system.profitFactor.starting" type="number" data-dtype="Number" value="{{system.profitFactor.starting}}" /></div>
+                    <div class="table-cell">Starting Ship Points</div>
+                    <div class="table-cell--last"><input name="system.shipPoints.starting" type="number" data-dtype="Number" value="{{system.shipPoints.starting}}" /></div>
+                </div>
+                {{#if warrantPath.length}}
+                    <div class="table-row"><div class="table-cell">Warrant Path: {{#each warrantPath}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div></div>
+                {{/if}}
+                {{#if system.activeMisfortuneLoss}}
+                    <div class="table-row"><div class="table-cell">Lost to active misfortunes: {{system.activeMisfortuneLoss}} (recovered when overcome)</div></div>
+                {{/if}}
+            </div>
+            <div class="rt-roll__controls-3">
+                <button class="dynasty-acquire" type="button">Acquisition Test</button>
+                <button class="dynasty-adjust-pf" type="button">Change Profit Factor</button>
+                <button class="dynasty-misfortune" type="button">Roll Misfortune</button>
+                <button class="dynasty-starting-pf" type="button">Starting Profit Factor</button>
+                <button class="dynasty-upkeep" type="button" title="Upkeep test (Core p.275)">Upkeep</button>
+                <button class="dynasty-influence" type="button" title="Influence test (Core p.276)">Influence</button>
+                <button class="dynasty-find" type="button" title="Finding an item and how long it takes (Core pp.110-112)">Market search</button>
+            </div>
+        </div>
+
+        {{#if showFinance}}
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Standing (Finance and Fame)</h1>
+            <div class="rt-standing">
+                <div class="rt-standing__item"><span class="display">{{standing.assetProfitFactor}}</span>Profit Factor from assets</div>
+                <div class="rt-standing__item"><span class="display">{{standing.liquidFactor}}</span>Liquid Factor</div>
+                <div class="rt-standing__item"><span class="display">{{standing.renown}}</span>Renown (floor {{standing.renownFloor}})</div>
+                <div class="rt-standing__item"><span class="display">{{standing.legitimacy}}</span>Legitimacy</div>
+                <div class="rt-standing__item"><span class="display">{{standing.corruption}}</span>Corruption &amp; Human Error
+                    <label title="Count it against Renown and Legitimacy (the campaign spreadsheet did not)"><input type="checkbox" name="system.countCorruption" {{checked system.countCorruption}} /> counts</label></div>
+                <div class="rt-standing__item"><span class="display">{{standing.profitFactorBonus}}</span>Acquisitions a Quarter (bonus attempt: {{standing.bonusAcquisitionCost}} LF)</div>
+            </div>
+            <div class="rt-roll__label">Date <input type="text" name="system.campaignDate" value="{{system.campaignDate}}" style="width:12em" /> Quarter <input type="text" name="system.quarter" value="{{system.quarter}}" style="width:8em" /></div>
+            <div class="rt-roll__controls-3">
+                <button class="dynasty-ff-acquire" type="button" title="Finance and Fame: rarity, scale and craftsmanship; Commerce logistics; Peers and Liquid Factor; the test against Profit Factor">Acquisition (Finance and Fame)</button>
+                <button class="dynasty-spend-lf" type="button" title="Bonus acquisitions, bribes, gifts, tribute, supplies">Spend Liquid Factor</button>
+                <button class="dynasty-quarter" type="button" title="Renown decay and Liquid Factor corruption">New Quarter</button>
+            </div>
+        </div>
+
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Profit Factor Assets</h1>
+            <div class="rt-table--border rt-assettable--border">
+                <div class="table-row--head">
+                    <div class="table-cell">Asset</div><div class="table-cell">Type</div><div class="table-cell">Location</div>
+                    <div class="table-cell">PF</div><div class="table-cell">Legit.</div><div class="table-cell">Renown</div>
+                    <div class="table-cell--last"><label class="rt-control-button item-create" data-type="dynastyAsset" data-category="profit" title="Add a Profit Factor Asset"><span class="rt-control-button__span material-icons">add_circle</span></label></div>
+                </div>
+                {{#each profitAssets as |r|}}
+                    <div class="table-row item-drag" data-item-id="{{r.item.id}}">
+                        <div class="table-cell" title="{{r.s.income}}">{{r.item.name}}{{#if r.s.income}} <span class="material-icons" style="font-size:1em">info</span>{{/if}}</div>
+                        <div class="table-cell">{{r.s.kind}}</div><div class="table-cell">{{r.s.location}}</div>
+                        <div class="table-cell">{{r.s.value}}</div>
+                        <div class="table-cell">{{r.s.legitimacy}}{{#unless r.s.countsForStanding}}*{{/unless}}</div>
+                        <div class="table-cell">{{r.derivedRenown}}{{#unless r.s.countsForStanding}}*{{/unless}}</div>
+                        <div class="table-cell--last">
+                                <label class="rt-control-button item-edit" data-item-id="{{r.item.id}}"><span class="rt-control-button__span material-icons">edit</span></label>
+                                <label class="rt-control-button item-delete" data-item-id="{{r.item.id}}"><span class="rt-control-button__span material-icons">delete</span></label>
+                            </div>
+                    </div>
+                {{/each}}
+            </div>
+            <div class="rt-roll__label">{{#if anyUncounted}}* Not counted toward Renown and Legitimacy (as in the campaign spreadsheet). {{/if}}Hover a name for its quarterly income.</div>
+        </div>
+
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Liquid Factor Holdings</h1>
+            <div class="rt-table--border rt-liquidtable--border">
+                <div class="table-row--head">
+                    <div class="table-cell">Material</div><div class="table-cell">Location</div><div class="table-cell">Double value to</div>
+                    <div class="table-cell">LF</div><div class="table-cell">Renown</div>
+                    <div class="table-cell--last"><label class="rt-control-button item-create" data-type="dynastyAsset" data-category="liquid" title="Add a Liquid Factor holding"><span class="rt-control-button__span material-icons">add_circle</span></label></div>
+                </div>
+                {{#each liquidHoldings as |r|}}
+                    <div class="table-row item-drag" data-item-id="{{r.item.id}}">
+                        <div class="table-cell">{{r.item.name}}{{#if r.s.immuneToCorruption}} (immune){{/if}}</div>
+                        <div class="table-cell">{{r.s.location}}</div><div class="table-cell">{{r.s.valuedBy}}</div>
+                        <div class="table-cell">{{r.s.value}}</div>
+                        <div class="table-cell">{{r.derivedRenown}}{{#unless r.s.countsForStanding}}*{{/unless}}</div>
+                        <div class="table-cell--last">
+                                <label class="rt-control-button item-edit" data-item-id="{{r.item.id}}"><span class="rt-control-button__span material-icons">edit</span></label>
+                                <label class="rt-control-button item-delete" data-item-id="{{r.item.id}}"><span class="rt-control-button__span material-icons">delete</span></label>
+                            </div>
+                    </div>
+                {{/each}}
+            </div>
+        </div>
+
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Renown and Legitimacy</h1>
+            <div class="rt-table--border rt-assettable--border">
+                <div class="table-row--head">
+                    <div class="table-cell">Source</div><div class="table-cell">Type</div><div class="table-cell">&nbsp;</div>
+                    <div class="table-cell">Renown</div><div class="table-cell">Floor</div><div class="table-cell">Legit.</div>
+                    <div class="table-cell--last"><label class="rt-control-button item-create" data-type="dynastyAsset" data-category="renown" title="Add a Deed, Asset or Presentation"><span class="rt-control-button__span material-icons">add_circle</span></label></div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Profit Factor Benefit</div><div class="table-cell">Economic</div><div class="table-cell">&nbsp;</div>
+                    <div class="table-cell">{{standing.benefit}}</div><div class="table-cell">{{standing.benefit}}</div><div class="table-cell">{{standing.benefit}}</div><div class="table-cell--last">&nbsp;</div>
+                </div>
+                {{#each renownSources as |r|}}
+                    <div class="table-row item-drag" data-item-id="{{r.item.id}}">
+                        <div class="table-cell">{{r.item.name}}</div><div class="table-cell">{{r.s.kind}}</div><div class="table-cell">&nbsp;</div>
+                        <div class="table-cell">{{r.s.renown}}</div><div class="table-cell">{{r.s.renownFloor}}</div><div class="table-cell">{{r.s.legitimacy}}</div>
+                        <div class="table-cell--last">
+                                <label class="rt-control-button item-edit" data-item-id="{{r.item.id}}"><span class="rt-control-button__span material-icons">edit</span></label>
+                                <label class="rt-control-button item-delete" data-item-id="{{r.item.id}}"><span class="rt-control-button__span material-icons">delete</span></label>
+                            </div>
+                    </div>
+                {{/each}}
+            </div>
+        </div>
+
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Relations</h1>
+            <div class="rt-table--border rt-factiontable--border">
+                <div class="table-row--head">
+                    <div class="table-cell">Faction</div><div class="table-cell">Opinion</div><div class="table-cell">Leader</div>
+                    <div class="table-cell--last"><label class="rt-control-button item-create" data-type="faction" title="Add a faction"><span class="rt-control-button__span material-icons">add_circle</span></label></div>
+                </div>
+                {{#each factionGroups as |g|}}
+                    <div class="table-row--head"><div class="table-cell">{{g.group}}</div></div>
+                    {{#each g.factions as |r|}}
+                        <div class="table-row item-drag" data-item-id="{{r.item.id}}">
+                            <div class="table-cell" title="{{r.item.system.goal}}">{{r.item.name}}</div>
+                            <div class="table-cell">{{r.opinion}}</div>
+                            <div class="table-cell">{{r.item.system.leader}}</div>
+                            <div class="table-cell--last">
+                                <label class="rt-control-button item-edit" data-item-id="{{r.item.id}}"><span class="rt-control-button__span material-icons">edit</span></label>
+                                <label class="rt-control-button item-delete" data-item-id="{{r.item.id}}"><span class="rt-control-button__span material-icons">delete</span></label>
+                            </div>
+                        </div>
+                    {{/each}}
+                {{/each}}
+            </div>
+        </div>
+        {{/if}}
+
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Colonies</h1>
+            <div class="rt-table--border rt-colonytable--border">
+                <div class="table-row--head">
+                    <div class="table-cell">Colony</div>
+                    <div class="table-cell">Size</div>
+                    <div class="table-cell">Com / Ord / Pro / Pie</div>
+                    <div class="table-cell">States</div>
+                    <div class="table-cell">PF Value</div>
+                    <div class="table-cell--last">
+                        <a class="colony-found" title="Found a colony (Stars of Inequity p.100)"><span class="material-icons">add_circle</span></a>
+                    </div>
+                </div>
+                {{#each colonies as |c|}}
+                    <div class="table-row">
+                        <div class="table-cell">{{c.item.name}} ({{c.item.system.status}})</div>
+                        <div class="table-cell">{{c.characteristics.size}} {{c.sizeName}}</div>
+                        <div class="table-cell">{{c.characteristics.complacency}} / {{c.characteristics.order}} / {{c.characteristics.productivity}} / {{c.characteristics.piety}}</div>
+                        <div class="table-cell">{{c.states}}</div>
+                        <div class="table-cell">{{c.value.share}}{{#if c.item.system.contract}} of {{c.value.total}}{{/if}}</div>
+                        <div class="table-cell--last">
+                            {{#if (eq c.item.system.status "active")}}<a class="colony-cycle" data-item-id="{{c.item.id}}" title="90-day cycle: harvest and growth">cycle</a>
+                                <a class="colony-event" data-item-id="{{c.item.id}}" title="Colony event: fortune or calamity (Stars of Inequity p.117)">event</a>{{/if}}
+                            <a class="colony-upgrade" data-item-id="{{c.item.id}}" title="Add an upgrade">upgrade</a>
+                            <label class="rt-control-button item-edit" data-item-id="{{c.item.id}}"><span class="rt-control-button__span material-icons">edit</span></label>
+                            <label class="rt-control-button item-delete" data-item-id="{{c.item.id}}"><span class="rt-control-button__span material-icons">delete</span></label>
+                        </div>
+                    </div>
+                {{/each}}
+            </div>
+        </div>
+
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Endeavours</h1>
+            <div class="rt-table--border rt-endeavourtable--border">
+                <div class="table-row--head">
+                    <div class="table-cell">Endeavour</div>
+                    <div class="table-cell">Size</div>
+                    <div class="table-cell">Achievement Points</div>
+                    <div class="table-cell">Reward</div>
+                    <div class="table-cell">Status</div>
+                    <div class="table-cell--last">
+                        <label class="rt-control-button item-create" data-type="endeavour" title="New endeavour"><span class="rt-control-button__span material-icons">add_circle</span></label>
+                    </div>
+                </div>
+                {{#each endeavours as |e|}}
+                    <div class="table-row">
+                        <div class="table-cell">{{e.item.name}}</div>
+                        <div class="table-cell">{{e.size}}</div>
+                        <div class="table-cell">
+                            {{e.item.system.achievementPoints}} / {{e.item.system.achievementPointsRequired}}
+                            {{#if (eq e.item.system.status "active")}}<a class="endeavour-award" data-item-id="{{e.item.id}}" title="Award Achievement Points">+AP</a>{{/if}}
+                        </div>
+                        <div class="table-cell">+{{e.item.system.reward}} PF</div>
+                        <div class="table-cell">
+                            {{e.item.system.status}}
+                            {{#if e.ready}}<a class="endeavour-complete" data-item-id="{{e.item.id}}">complete</a>{{/if}}
+                        </div>
+                        <div class="table-cell--last">
+                            <label class="rt-control-button item-edit" data-item-id="{{e.item.id}}"><span class="rt-control-button__span material-icons">edit</span></label>
+                            <label class="rt-control-button item-delete" data-item-id="{{e.item.id}}"><span class="rt-control-button__span material-icons">delete</span></label>
+                        </div>
+                    </div>
+                {{/each}}
+            </div>
+        </div>
+
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Misfortunes</h1>
+            <div class="rt-table--border rt-misfortunetable--border">
+                <div class="table-row--head">
+                    <div class="table-cell">Misfortune</div>
+                    <div class="table-cell">Severity</div>
+                    <div class="table-cell">PF lost</div>
+                    <div class="table-cell">Status</div>
+                    <div class="table-cell--last">
+                        <label class="rt-control-button item-create" data-type="misfortune" title="New misfortune"><span class="rt-control-button__span material-icons">add_circle</span></label>
+                    </div>
+                </div>
+                {{#each misfortunes as |m|}}
+                    <div class="table-row">
+                        <div class="table-cell">{{m.name}}</div>
+                        <div class="table-cell">{{m.system.severity}}</div>
+                        <div class="table-cell">{{m.system.profitFactorLoss}}</div>
+                        <div class="table-cell">
+                            {{m.system.status}}
+                            {{#if (eq m.system.status "active")}}<a class="misfortune-overcome" data-item-id="{{m.id}}" title="Dealt with swiftly: restore the Profit Factor">overcome</a>{{/if}}
+                        </div>
+                        <div class="table-cell--last">
+                            <label class="rt-control-button item-edit" data-item-id="{{m.id}}"><span class="rt-control-button__span material-icons">edit</span></label>
+                            <label class="rt-control-button item-delete" data-item-id="{{m.id}}"><span class="rt-control-button__span material-icons">delete</span></label>
+                        </div>
+                    </div>
+                {{/each}}
+            </div>
+        </div>
+
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Profit Factor Log</h1>
+            <div class="rt-table--border rt-pflogtable--border">
+                {{#each log as |entry|}}
+                    <div class="table-row">
+                        <div class="table-cell">{{entry.when}}</div>
+                        <div class="table-cell">{{entry.signed}}</div>
+                        <div class="table-cell--last">{{entry.reason}}</div>
+                    </div>
+                {{else}}
+                    <div class="table-row"><div class="table-cell">No changes recorded yet.</div></div>
+                {{/each}}
+            </div>
+        </div>
+
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Notes</h1>
+            <div class="rt-description-editor">{{editor enrichedDescription target="system.description" button=true editable=editable engine="prosemirror"}}</div>
+        </div>
+    </form>
+</div>

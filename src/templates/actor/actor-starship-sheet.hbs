@@ -1,0 +1,319 @@
+<div class="rt-wrapper">
+    <form class="rt-actor rt-starship" autocomplete="off">
+        <div class="rt-header rt-grid-col-6 rt-panel">
+            <div class="rt-header__info">
+                <div class="rt-header__logo rt-header__item-wrapper--span-4">
+                    <img class="rt-header__logo-image" src="{{actor.img}}" data-edit="img" alt="{{actor.name}}" title="{{actor.name}}" />
+                </div>
+                <div class="rt-header__item-wrapper--span-2">
+                    <span class="rt-header__title">Ship Name</span>
+                    <input class="rt-header__input" name="name" type="text" value="{{actor.name}}" />
+                </div>
+                <div class="rt-header__item-wrapper--span-2">
+                    <span class="rt-header__title">Hull</span>
+                    <input class="rt-header__input" name="system.hull.name" type="text" value="{{system.hull.name}}" />
+                </div>
+                <div class="rt-header__item-wrapper--span-2">
+                    <span class="rt-header__title">Class</span>
+                    <select class="rt-header__input" name="system.hull.class">
+                        {{selectOptions hullClasses selected=system.hull.class}}
+                    </select>
+                </div>
+                <div class="rt-header__item-wrapper--span-2">
+                    <span class="rt-header__title">Crew Rating</span>
+                    <input class="rt-header__input" name="system.crewRating" type="number" data-dtype="Number" value="{{system.crewRating}}" style="width:4em" title="Crew Rating (Core p.193): 20 Incompetent, 30 Competent, 40 Crack, 50 Veteran, 60 Elite; values between are allowed" />
+                    <span>{{derived.crewRatingLabel}}{{#if (ne derived.crewRating system.crewRating)}} (effective {{derived.crewRating}}){{/if}}</span>
+                </div>
+            </div>
+        </div>
+
+        {{#if derived.warnings.length}}
+            <div class="rt-panel rt-grid-col-6">
+                <h1 class="rt-panel__header">Fit Problems</h1>
+                {{#each derived.warnings as |warning|}}
+                    <div class="rt-roll__fail"><span>{{warning}}</span></div>
+                {{/each}}
+            </div>
+        {{/if}}
+
+        <div class="rt-panel rt-grid-col-6">
+            <div class="rt-roll__controls-3">
+                <button class="ship-action" type="button" title="Manoeuvres and Extended Actions (Core pp.213-218)">Manoeuvre or Extended Action</button>
+                <button class="ship-warp" type="button" title="Plan and roll a warp voyage (Core pp.183-186; Navis Primer pp.26-34); the report goes to the GM">Warp voyage</button>
+                <button class="ship-voyage-events" type="button" title="Boarding, mutiny, repairs, hazards and deep void runs">Voyage and damage control</button>
+            </div>
+        </div>
+
+        <div class="rt-panel rt-grid-col-4">
+            <h1 class="rt-panel__header">Statistics {{#if derived.crippled}}(Crippled){{/if}}</h1>
+            <div class="rt-table--border rt-shipstattable--border">
+                <div class="table-row--head">
+                    <div class="table-cell">Statistic</div>
+                    <div class="table-cell">Hull</div>
+                    <div class="table-cell--last">Effective</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Speed</div>
+                    <div class="table-cell"><input name="system.base.speed" type="number" data-dtype="Number" value="{{system.base.speed}}" /></div>
+                    <div class="table-cell--last table-cell--highlight">{{derived.speed}}{{#if derived.cannotTurn}} (cannot turn){{/if}}</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Manoeuvrability</div>
+                    <div class="table-cell"><input name="system.base.manoeuvrability" type="number" data-dtype="Number" value="{{system.base.manoeuvrability}}" /></div>
+                    <div class="table-cell--last table-cell--highlight">{{derived.manoeuvrability}}</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Detection</div>
+                    <div class="table-cell"><input name="system.base.detection" type="number" data-dtype="Number" value="{{system.base.detection}}" /></div>
+                    <div class="table-cell--last table-cell--highlight">{{derived.detection}} (bonus {{derived.detectionBonus}})</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Armour</div>
+                    <div class="table-cell"><input name="system.base.armour" type="number" data-dtype="Number" value="{{system.base.armour}}" /></div>
+                    <div class="table-cell--last table-cell--highlight">{{derived.armour}} (fore {{derived.armourFore}})</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Hull Integrity</div>
+                    <div class="table-cell"><input name="system.base.hullIntegrity" type="number" data-dtype="Number" value="{{system.base.hullIntegrity}}" /></div>
+                    <div class="table-cell--last table-cell--highlight">
+                        <input name="system.hullIntegrity.value" type="number" data-dtype="Number" value="{{system.hullIntegrity.value}}" /> / {{derived.hullIntegrityMax}}
+                    </div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Turret Rating</div>
+                    <div class="table-cell"><input name="system.base.turretRating" type="number" data-dtype="Number" value="{{system.base.turretRating}}" /></div>
+                    <div class="table-cell--last table-cell--highlight">{{derived.turretRating}}</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Void Shields</div>
+                    <div class="table-cell">&ndash;</div>
+                    <div class="table-cell--last table-cell--highlight">
+                        {{derived.voidShields}}, left this round
+                        <input name="system.shieldsRemaining" type="number" data-dtype="Number" value="{{system.shieldsRemaining}}" />
+                        <a class="ship-reset-shields" title="Restore the full shield pool for the next attacker">reset</a>
+                    </div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Space</div>
+                    <div class="table-cell"><input name="system.base.space" type="number" data-dtype="Number" value="{{system.base.space}}" /></div>
+                    <div class="table-cell--last table-cell--highlight">{{derived.space.used}} used of {{derived.space.total}}</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Power</div>
+                    <div class="table-cell">&ndash;</div>
+                    <div class="table-cell--last table-cell--highlight">{{derived.power.used}} used of {{derived.power.generated}}</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Ship Points</div>
+                    <div class="table-cell">Hull <input name="system.hull.sp" type="number" data-dtype="Number" value="{{system.hull.sp}}" /></div>
+                    <div class="table-cell--last table-cell--highlight">
+                        {{derived.sp}} spent of <input name="system.shipPoints.available" type="number" data-dtype="Number" value="{{system.shipPoints.available}}" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rt-panel rt-grid-col-2">
+            <h1 class="rt-panel__header">Crew</h1>
+            <div class="rt-table--border rt-labelvaluetable--border">
+                <div class="table-row">
+                    <div class="table-cell">Crew Population</div>
+                    <div class="table-cell--last"><input name="system.crewPopulation.value" type="number" data-dtype="Number" value="{{system.crewPopulation.value}}" /> / {{derived.crewPopulationMax}}</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Morale</div>
+                    <div class="table-cell--last"><input name="system.morale.value" type="number" data-dtype="Number" value="{{system.morale.value}}" /> / {{derived.moraleMax}}</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Ship BS tests</div>
+                    <div class="table-cell--last">{{derived.penalties.shipBallisticSkill}}</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Command tests</div>
+                    <div class="table-cell--last">{{derived.penalties.command}}</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Boarding, repairs, firefighting</div>
+                    <div class="table-cell--last">{{derived.penalties.crewTests}}</div>
+                </div>
+            </div>
+            <h1 class="rt-panel__header">Critical Damage</h1>
+            <div class="rt-table--border rt-labelvaluetable--border">
+                <div class="table-row">
+                    <div class="table-cell">Sensors damaged (-30 BS)</div>
+                    <div class="table-cell--last"><input type="checkbox" name="system.conditions.sensorsDamaged" {{checked system.conditions.sensorsDamaged}} /></div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Thrusters</div>
+                    <div class="table-cell--last"><select name="system.conditions.thrusters">{{selectOptions thrusterOptions selected=system.conditions.thrusters}}</select></div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">Engines</div>
+                    <div class="table-cell--last"><select name="system.conditions.engines">{{selectOptions engineOptions selected=system.conditions.engines}}</select></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Weapons</h1>
+            <div class="rt-table--border rt-shipweapontable--border">
+                <div class="table-row--head">
+                    <div class="table-cell">Weapon</div>
+                    <div class="table-cell">Location</div>
+                    <div class="table-cell">Str / Dam / Crit / Range</div>
+                    <div class="table-cell">Power / Space</div>
+                    <div class="table-cell">State</div>
+                    <div class="table-cell--last">
+                        <label class="rt-control-button item-create" data-type="shipWeapon" title="Add a weapon"><span class="rt-control-button__span material-icons">add_circle</span></label>
+                    </div>
+                </div>
+                {{#each weapons as |item|}}
+                    <div class="table-row item-drag" data-item-id="{{item.id}}">
+                        <div class="table-cell">
+                            <button class="ship-fire" type="button" data-item-id="{{item.id}}" title="Fire">{{item.name}}</button>
+                        </div>
+                        <div class="table-cell">
+                            <select class="ship-location" data-item-id="{{item.id}}">{{selectOptions @root.locations selected=item.system.location}}</select>
+                        </div>
+                        <div class="table-cell">
+                            {{#if (eq item.system.weaponClass "landing_bay")}}
+                                Strength {{item.system.strength}}; squadrons <input class="ship-squadrons" data-item-id="{{item.id}}" type="number" value="{{item.system.squadrons.value}}" style="width:3em" />/{{item.system.squadrons.max}}, {{item.system.squadrons.ready}} ready
+                            {{else if (eq item.system.weaponClass "torpedo_tube")}}
+                                Salvo {{item.system.strength}}; stored <input class="ship-ammo" data-item-id="{{item.id}}" type="number" value="{{item.system.ammo.value}}" style="width:3em" />/{{item.system.ammo.max}}
+                                <label title="Loaded"><input class="ship-loaded" data-item-id="{{item.id}}" type="checkbox" {{checked item.system.loaded}} /> loaded</label>
+                            {{else if (eq item.system.weaponClass "nova_cannon")}}
+                                {{item.system.damage}} / 6-{{item.system.range}} VU; shells <input class="ship-ammo" data-item-id="{{item.id}}" type="number" value="{{item.system.ammo.value}}" style="width:3em" />
+                                <label title="Ready (it reloads for a turn after firing)"><input class="ship-loaded" data-item-id="{{item.id}}" type="checkbox" {{checked item.system.loaded}} /> ready</label>
+                            {{else}}
+                                {{item.system.strength}} / {{item.system.damage}} / {{#if item.system.critRating}}{{item.system.critRating}}{{else}}&ndash;{{/if}} / {{item.system.range}} VU
+                            {{/if}}
+                        </div>
+                        <div class="table-cell">{{item.system.powerUsed}} / {{item.system.space}}</div>
+                        <div class="table-cell">
+                            <input class="ship-powered" type="checkbox" data-item-id="{{item.id}}" title="Powered" {{checked item.system.powered}} />
+                            <select class="ship-state" data-item-id="{{item.id}}">{{selectOptions @root.states selected=item.system.state}}</select>
+                            <a class="ship-fire-toggle" data-item-id="{{item.id}}" title="{{#if item.system.onFire}}Fire out{{else}}Catches fire{{/if}}"><span class="material-icons" style="{{#if item.system.onFire}}color:#c33{{else}}opacity:.35{{/if}}">local_fire_department</span></a>
+                            {{#if item.system.onFire}}<a class="ship-vent" data-item-id="{{item.id}}" title="Vent it: fire out, depressurised">vent</a>{{/if}}
+                            <a class="ship-depressurise-toggle" data-item-id="{{item.id}}" title="{{#if item.system.depressurised}}Patched{{else}}Depressurised{{/if}}"><span class="material-icons" style="{{#if item.system.depressurised}}color:#39c{{else}}opacity:.35{{/if}}">air</span></a>
+                        </div>
+                        <div class="table-cell--last">
+                            <label class="rt-control-button item-edit" data-item-id="{{item.id}}"><span class="rt-control-button__span material-icons">edit</span></label>
+                            <label class="rt-control-button item-delete" data-item-id="{{item.id}}"><span class="rt-control-button__span material-icons">delete</span></label>
+                        </div>
+                    </div>
+                {{/each}}
+            </div>
+            <div class="rt-roll__label">
+                Slots used:
+                {{#each derived.weaponSlots as |slot location|}}{{location}} {{slot.used}}/{{slot.capacity}}{{#unless @last}}, {{/unless}}{{/each}}.
+                Hull slots:
+                prow <input name="system.base.weaponCapacity.prow" type="number" data-dtype="Number" value="{{system.base.weaponCapacity.prow}}" />
+                dorsal <input name="system.base.weaponCapacity.dorsal" type="number" data-dtype="Number" value="{{system.base.weaponCapacity.dorsal}}" />
+                port <input name="system.base.weaponCapacity.port" type="number" data-dtype="Number" value="{{system.base.weaponCapacity.port}}" />
+                starboard <input name="system.base.weaponCapacity.starboard" type="number" data-dtype="Number" value="{{system.base.weaponCapacity.starboard}}" />
+                keel <input name="system.base.weaponCapacity.keel" type="number" data-dtype="Number" value="{{system.base.weaponCapacity.keel}}" />
+            </div>
+        </div>
+
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Components</h1>
+            <div class="rt-table--border rt-shipcomponenttable--border">
+                <div class="table-row--head">
+                    <div class="table-cell">Component</div>
+                    <div class="table-cell">Category</div>
+                    <div class="table-cell">Power / Space / SP</div>
+                    <div class="table-cell">State</div>
+                    <div class="table-cell--last">
+                        <label class="rt-control-button item-create" data-type="shipComponent" title="Add a component"><span class="rt-control-button__span material-icons">add_circle</span></label>
+                    </div>
+                </div>
+                {{#each components as |item|}}
+                    <div class="table-row item-drag" data-item-id="{{item.id}}">
+                        <div class="table-cell">{{item.name}}{{#if item.system.essential}} (essential){{/if}}</div>
+                        <div class="table-cell">{{item.system.category}}</div>
+                        <div class="table-cell">
+                            {{#if item.system.powerGenerated}}+{{item.system.powerGenerated}}{{else}}{{item.system.powerUsed}}{{/if}}
+                            / {{#if item.system.external}}ext{{else}}{{item.system.space}}{{/if}} / {{item.system.sp}}
+                        </div>
+                        <div class="table-cell">
+                            <input class="ship-powered" type="checkbox" data-item-id="{{item.id}}" title="Powered" {{checked item.system.powered}} />
+                            <select class="ship-state" data-item-id="{{item.id}}">{{selectOptions @root.states selected=item.system.state}}</select>
+                            <a class="ship-fire-toggle" data-item-id="{{item.id}}" title="{{#if item.system.onFire}}Fire out{{else}}Catches fire{{/if}}"><span class="material-icons" style="{{#if item.system.onFire}}color:#c33{{else}}opacity:.35{{/if}}">local_fire_department</span></a>
+                            {{#if item.system.onFire}}<a class="ship-vent" data-item-id="{{item.id}}" title="Vent it: fire out, depressurised">vent</a>{{/if}}
+                            <a class="ship-depressurise-toggle" data-item-id="{{item.id}}" title="{{#if item.system.depressurised}}Patched{{else}}Depressurised{{/if}}"><span class="material-icons" style="{{#if item.system.depressurised}}color:#39c{{else}}opacity:.35{{/if}}">air</span></a>
+                        </div>
+                        <div class="table-cell--last">
+                            <label class="rt-control-button item-edit" data-item-id="{{item.id}}"><span class="rt-control-button__span material-icons">edit</span></label>
+                            <label class="rt-control-button item-delete" data-item-id="{{item.id}}"><span class="rt-control-button__span material-icons">delete</span></label>
+                        </div>
+                    </div>
+                {{/each}}
+            </div>
+        </div>
+
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Ordnance and Attack Craft</h1>
+            <div class="rt-table--border rt-shipordnancetable--border">
+                <div class="table-row--head">
+                    <div class="table-cell">Name</div>
+                    <div class="table-cell">Kind</div>
+                    <div class="table-cell">Profile</div>
+                    <div class="table-cell">Carried</div>
+                    <div class="table-cell--last">
+                        <label class="rt-control-button item-create" data-type="ordnance" title="Add ordnance"><span class="rt-control-button__span material-icons">add_circle</span></label>
+                    </div>
+                </div>
+                {{#each ordnance as |item|}}
+                    <div class="table-row item-drag" data-item-id="{{item.id}}">
+                        <div class="table-cell">{{item.name}}</div>
+                        <div class="table-cell">{{item.system.kind}}</div>
+                        <div class="table-cell">
+                            {{#if item.system.damage}}{{item.system.damage}}, crit {{item.system.critRating}}, TP {{item.system.terminalPenetration}}{{/if}}
+                            {{#if item.system.torpedoRating}}rating +{{item.system.torpedoRating}}{{/if}}
+                            {{#if item.system.role}}{{item.system.role}}, rating {{item.system.craftRating}}, speed {{item.system.speed}}{{/if}}
+                        </div>
+                        <div class="table-cell"><input class="ship-ordnance-qty" data-item-id="{{item.id}}" type="number" value="{{item.system.quantity}}" style="width:4em" /></div>
+                        <div class="table-cell--last">
+                            <label class="rt-control-button item-edit" data-item-id="{{item.id}}"><span class="rt-control-button__span material-icons">edit</span></label>
+                            <label class="rt-control-button item-delete" data-item-id="{{item.id}}"><span class="rt-control-button__span material-icons">delete</span></label>
+                        </div>
+                    </div>
+                {{/each}}
+            </div>
+            <div class="rt-roll__label">Drag warheads, guidance and attack craft from the Torpedoes and Attack Craft compendium. Without a warhead, tubes fire plasma torpedoes.</div>
+            <div class="rt-roll__controls-1">
+                <button class="ship-spread-fires" type="button" title="End of turn: unchecked fires damage their Component and spread">End of turn: fires{{#if burning.length}} ({{#each burning}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}){{/if}}</button>
+            </div>
+        </div>
+
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Complications</h1>
+            <div class="rt-table--border rt-namekindtable--border">
+                <div class="table-row--head">
+                    <div class="table-cell">Name</div>
+                    <div class="table-cell">Kind</div>
+                    <div class="table-cell--last">
+                        <label class="rt-control-button item-create" data-type="shipComplication" title="Add a complication"><span class="rt-control-button__span material-icons">add_circle</span></label>
+                    </div>
+                </div>
+                {{#each complications as |item|}}
+                    <div class="table-row item-drag" data-item-id="{{item.id}}">
+                        <div class="table-cell">{{item.name}}</div>
+                        <div class="table-cell">{{item.system.kind}}</div>
+                        <div class="table-cell--last">
+                            <label class="rt-control-button item-edit" data-item-id="{{item.id}}"><span class="rt-control-button__span material-icons">edit</span></label>
+                            <label class="rt-control-button item-delete" data-item-id="{{item.id}}"><span class="rt-control-button__span material-icons">delete</span></label>
+                        </div>
+                    </div>
+                {{/each}}
+            </div>
+        </div>
+
+        {{> systems/rogue-trader/templates/actor/panel/description-panel.hbs descriptionTitle="Ship Record"}}
+
+        <div class="rt-panel rt-grid-col-6">
+            <h1 class="rt-panel__header">Notes</h1>
+            <textarea class="rt-header__textarea" name="system.notes" rows="6">{{system.notes}}</textarea>
+        </div>
+    </form>
+</div>

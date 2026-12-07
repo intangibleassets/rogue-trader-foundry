@@ -1,0 +1,7 @@
+.idea
+.vs
+node_modules
+css
+build
+archive
+.env*

@@ -1,0 +1,98 @@
+{{rtlog this}}
+<div class="dialog-content">
+    <form class="rt-wrapper" autocomplete="off">
+        <div class="rt-attack">
+
+            <div class="rt-panel rt-grid-col-6">
+                <div class="rt-header">
+                    <div class="rt-header__prompt rt-header__logo">
+                        <div class="rt-header__item-wrapper--span-4 rt-header__borderless">
+                            <img class="rt-header__logo-image-small" alt="{{this.actor.name}}" src="{{this.actor.img}}" />
+                            <span class="rt-header__title">Assign Damage</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rt-panel rt-grid-col-6">
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Character</span>
+                    <span class="rt-field__span">{{this.actor.name}}</span>
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Wounds</span>
+                    <span class="rt-field__span">{{this.actor.system.wounds.value}} / {{this.actor.system.wounds.max}}</span>
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Critical</span>
+                    <span class="rt-field__span">{{this.actor.system.wounds.critical}}</span>
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Fatigue</span>
+                    <span class="rt-field__span">{{this.actor.system.fatigue.value}} / {{this.actor.system.fatigue.max}}</span>
+                </div>
+            </div>
+
+            <div class="rt-panel rt-grid-col-6">
+                <div class="rt-header">
+                    <div class="rt-header__info">
+                        <div class="rt-header__item-wrapper--span-4 rt-header__borderless">
+                            <span class="rt-header__subtitle">Damage</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Damage Type</span>
+                    <select class="rt-field__input" name="hit.damageType" id="damageType">
+                        {{selectOptions damageType selected=this.hit.damageType}}
+                    </select>
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Damage</span>
+                    <input class="rt-field__input" type="number" data-dtype="Number" name="hit.totalDamage" value="{{this.hit.totalDamage}}" />
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Penetration</span>
+                    <input class="rt-field__input" type="number" data-dtype="Number" name="hit.totalPenetration" value="{{this.hit.totalPenetration}}" />
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Cover (Table 9-7)</span>
+                    <select class="rt-field__input" name="cover">{{selectOptions this.coverLabels selected=this.cover}}</select>
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Hit location is behind the cover</span>
+                    <span class="rt-field__input check"><input type="checkbox" data-dtype="Boolean" name="coveredLocation" {{checked this.coveredLocation}} /></span>
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Fatigue</span>
+                    <input class="rt-field__input" type="number" data-dtype="Number" name="hit.totalFatigue" value="{{this.hit.totalFatigue}}" />
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Hit Location</span>
+                    <select class="rt-field__input" name="hit.location" id="location">
+                        {{selectOptions locations selected=this.hit.location}}
+                    </select>
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Location Armour</span>
+                    <input class="rt-field__input" type="number" data-dtype="Number" name="armour" value="{{this.armour}}" />
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Toughness Bonus</span>
+                    <input class="rt-field__input" type="number" data-dtype="Number" name="tb" value="{{this.tb}}" />
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="dialog-buttons">
+    <button class="dialog-button roll default" data-button="roll" id="assign-damage">
+        <i class="rt-material">casino</i>
+        Apply
+    </button>
+    <button class="dialog-button cancel" data-button="cancel" id="cancel-prompt">
+        <i class="rt-material">close</i>
+        Cancel
+    </button>
+</div>

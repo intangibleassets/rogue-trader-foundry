@@ -1,0 +1,49 @@
+@import 'font-faces';
+@import 'variables';
+
+.rt-material {
+    font-family: 'Material Icons';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-grid;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+}
+
+.rt-wrapper,
+.chat-message .message-content {
+    @import 'src/scss/components/chat';
+}
+
+.rt-wrapper {
+    position: relative;
+
+    @import 'reset';
+    @import 'abstracts';
+    @import 'fonts';
+
+    @import 'src/scss/components/grids_templates';
+    @import 'src/scss/components/grids';
+    @import 'src/scss/components/panel';
+    @import 'src/scss/components/controls';
+    @import 'src/scss/components/form_fields';
+
+    @import 'src/scss/components/header';
+    @import 'src/scss/components/navigation';
+    @import 'src/scss/components/settings';
+    @import 'src/scss/components/armour';
+    @import 'src/scss/components/characteristic_roller';
+    @import 'src/scss/components/characteristics';
+
+    @import 'src/scss/sheets/actor';
+    @import 'src/scss/sheets/item';
+    @import 'src/scss/sheets/attack';
+    @import 'src/scss/sheets/rt_sheets';
+}

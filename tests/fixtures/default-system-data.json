@@ -1,0 +1,3491 @@
+{
+  "Actor": {
+    "explorer": {
+      "wounds": {
+        "max": 0,
+        "value": 0,
+        "critical": 0,
+        "rolled": false
+      },
+      "initiative": {
+        "characteristic": "agility",
+        "base": "1d10"
+      },
+      "size": 4,
+      "characteristics": {
+        "weaponSkill": {
+          "label": "Weapon Skill",
+          "short": "WS",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "ballisticSkill": {
+          "label": "Ballistic Skill",
+          "short": "BS",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "strength": {
+          "label": "Strength",
+          "short": "S",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "toughness": {
+          "label": "Toughness",
+          "short": "T",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "agility": {
+          "label": "Agility",
+          "short": "Ag",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "intelligence": {
+          "label": "Intelligence",
+          "short": "Int",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "perception": {
+          "label": "Perception",
+          "short": "Per",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "willpower": {
+          "label": "Willpower",
+          "short": "WP",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "fellowship": {
+          "label": "Fellowship",
+          "short": "Fel",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        }
+      },
+      "fatigue": {
+        "max": 0,
+        "value": 0
+      },
+      "fate": {
+        "max": 0,
+        "value": 0,
+        "rolled": false
+      },
+      "psy": {
+        "rating": 0,
+        "sustained": 0,
+        "defaultPR": 0,
+        "class": "sanctioned",
+        "cost": 0,
+        "hasFocus": false
+      },
+      "backpack": {
+        "hasBackpack": false,
+        "name": "Backpack",
+        "isCombatVest": false,
+        "weight": {
+          "max": 30
+        }
+      },
+      "skills": {
+        "acrobatics": {
+          "label": "Acrobatics",
+          "advanced": true,
+          "descriptor": "Movement",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "awareness": {
+          "label": "Awareness",
+          "advanced": false,
+          "descriptor": "Exploration",
+          "characteristics": [
+            "Per"
+          ],
+          "characteristic": "Per",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "barter": {
+          "label": "Barter",
+          "advanced": false,
+          "descriptor": "Interaction",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "blather": {
+          "label": "Blather",
+          "advanced": true,
+          "descriptor": "Interaction",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "carouse": {
+          "label": "Carouse",
+          "advanced": false,
+          "descriptor": "",
+          "characteristics": [
+            "T"
+          ],
+          "characteristic": "T",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "charm": {
+          "label": "Charm",
+          "advanced": false,
+          "descriptor": "Interaction",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "chemUse": {
+          "label": "Chem-Use",
+          "advanced": true,
+          "descriptor": "Crafting, Investigation",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "ciphers": {
+          "label": "Ciphers",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "rogueTrader": {
+              "label": "Rogue Trader",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "mercenaryCant": {
+              "label": "Mercenary Cant",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "nobiliteFamily": {
+              "label": "Nobilite Family",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "astropathSign": {
+              "label": "Astropath Sign",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "underworld": {
+              "label": "Underworld",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "climb": {
+          "label": "Climb",
+          "advanced": false,
+          "descriptor": "Movement",
+          "characteristics": [
+            "S"
+          ],
+          "characteristic": "S",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "commerce": {
+          "label": "Commerce",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "command": {
+          "label": "Command",
+          "advanced": false,
+          "descriptor": "Interaction",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "commonLore": {
+          "label": "Common Lore",
+          "advanced": true,
+          "descriptor": "Investigation",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "adeptusArbites": {
+              "label": "Adeptus Arbites",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "adeptusAstraTelepathica": {
+              "label": "Adeptus Astra Telepathica",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "adeptusMechanicus": {
+              "label": "Adeptus Mechanicus",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "administratum": {
+              "label": "Administratum",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "ecclesiarchy": {
+              "label": "Ecclesiarchy",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "imperialCreed": {
+              "label": "Imperial Creed",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "imperialGuard": {
+              "label": "Imperial Guard",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "imperialNavy": {
+              "label": "Imperial Navy",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "imperium": {
+              "label": "Imperium",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "koronusExpanse": {
+              "label": "Koronus Expanse",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "navisNobilite": {
+              "label": "Navis Nobilite",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "rogueTraders": {
+              "label": "Rogue Traders",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "tech": {
+              "label": "Tech",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "war": {
+              "label": "War",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "concealment": {
+          "label": "Concealment",
+          "advanced": false,
+          "descriptor": "",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "contortionist": {
+          "label": "Contortionist",
+          "advanced": false,
+          "descriptor": "Movement",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "deceive": {
+          "label": "Deceive",
+          "advanced": false,
+          "descriptor": "Interaction",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "demolition": {
+          "label": "Demolition",
+          "advanced": true,
+          "descriptor": "Crafting",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "disguise": {
+          "label": "Disguise",
+          "advanced": false,
+          "descriptor": "",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "dodge": {
+          "label": "Dodge",
+          "advanced": false,
+          "descriptor": "",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "drive": {
+          "label": "Drive",
+          "advanced": true,
+          "descriptor": "Operator",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "groundVehicle": {
+              "label": "Ground Vehicle",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "skimmerHover": {
+              "label": "Skimmer/Hover",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "walker": {
+              "label": "Walker",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "evaluate": {
+          "label": "Evaluate",
+          "advanced": false,
+          "descriptor": "Investigation",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "forbiddenLore": {
+          "label": "Forbidden Lore",
+          "advanced": true,
+          "descriptor": "Investigation",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "adeptusMechanicus": {
+              "label": "Adeptus Mechanicus",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "archeotech": {
+              "label": "Archeotech",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "daemonology": {
+              "label": "Daemonology",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "heresy": {
+              "label": "Heresy",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "inquisition": {
+              "label": "The Inquisition",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "mutants": {
+              "label": "Mutants",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "navigators": {
+              "label": "Navigators",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "pirates": {
+              "label": "Pirates",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "psykers": {
+              "label": "Psykers",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "warp": {
+              "label": "The Warp",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "xenos": {
+              "label": "Xenos",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "gamble": {
+          "label": "Gamble",
+          "advanced": false,
+          "descriptor": "",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "inquiry": {
+          "label": "Inquiry",
+          "advanced": false,
+          "descriptor": "Investigation",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "interrogation": {
+          "label": "Interrogation",
+          "advanced": true,
+          "descriptor": "Investigation",
+          "characteristics": [
+            "WP"
+          ],
+          "characteristic": "WP",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "intimidate": {
+          "label": "Intimidate",
+          "advanced": false,
+          "descriptor": "Interaction",
+          "characteristics": [
+            "S",
+            "Int",
+            "Fel"
+          ],
+          "characteristic": "S",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "invocation": {
+          "label": "Invocation",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "WP"
+          ],
+          "characteristic": "WP",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "literacy": {
+          "label": "Literacy",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "logic": {
+          "label": "Logic",
+          "advanced": false,
+          "descriptor": "Investigation",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "medicae": {
+          "label": "Medicae",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "navigation": {
+          "label": "Navigation",
+          "advanced": true,
+          "descriptor": "Exploration",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "surface": {
+              "label": "Surface",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "stellar": {
+              "label": "Stellar",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "warp": {
+              "label": "Warp",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "performer": {
+          "label": "Performer",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "dancer": {
+              "label": "Dancer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "musician": {
+              "label": "Musician",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "singer": {
+              "label": "Singer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "storyteller": {
+              "label": "Storyteller",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "pilot": {
+          "label": "Pilot",
+          "advanced": true,
+          "descriptor": "Operator",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "personal": {
+              "label": "Personal",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "flyers": {
+              "label": "Flyers",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "spaceCraft": {
+              "label": "Space Craft",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "psyniscience": {
+          "label": "Psyniscience",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Per"
+          ],
+          "characteristic": "Per",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "scholasticLore": {
+          "label": "Scholastic Lore",
+          "advanced": true,
+          "descriptor": "Investigation",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "archaic": {
+              "label": "Archaic",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "astromancy": {
+              "label": "Astromancy",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "beasts": {
+              "label": "Beasts",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "bureaucracy": {
+              "label": "Bureaucracy",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "chymistry": {
+              "label": "Chymistry",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "cryptology": {
+              "label": "Cryptology",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "heraldry": {
+              "label": "Heraldry",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "imperialWarrants": {
+              "label": "Imperial Warrants",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "imperialCreed": {
+              "label": "Imperial Creed",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "judgement": {
+              "label": "Judgement",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "legend": {
+              "label": "Legend",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "navisNobilite": {
+              "label": "Navis Nobilite",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "numerology": {
+              "label": "Numerology",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "occult": {
+              "label": "Occult",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "philosophy": {
+              "label": "Philosophy",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "tacticaImperialis": {
+              "label": "Tactica Imperialis",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "scrutiny": {
+          "label": "Scrutiny",
+          "advanced": false,
+          "descriptor": "",
+          "characteristics": [
+            "Per"
+          ],
+          "characteristic": "Per",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "search": {
+          "label": "Search",
+          "advanced": false,
+          "descriptor": "Exploration",
+          "characteristics": [
+            "Per"
+          ],
+          "characteristic": "Per",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "secretTongue": {
+          "label": "Secret Tongue",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "administratum": {
+              "label": "Administratum",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "ecclesiarchy": {
+              "label": "Ecclesiarchy",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "military": {
+              "label": "Military",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "navigator": {
+              "label": "Navigator",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "rogueTrader": {
+              "label": "Rogue Trader",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "tech": {
+              "label": "Tech",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "underdeck": {
+              "label": "Underdeck",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "security": {
+          "label": "Security",
+          "advanced": true,
+          "descriptor": "Exploration",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "shadowing": {
+          "label": "Shadowing",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "silentMove": {
+          "label": "Silent Move",
+          "advanced": false,
+          "descriptor": "Movement",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "sleightOfHand": {
+          "label": "Sleight of Hand",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "speakLanguage": {
+          "label": "Speak Language",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "eldar": {
+              "label": "Eldar",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "exploratorBinary": {
+              "label": "Explorator Binary",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "highGothic": {
+              "label": "High Gothic",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "lowGothic": {
+              "label": "Low Gothic",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "ork": {
+              "label": "Ork",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "technaLingua": {
+              "label": "Techna-Lingua",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "tradersCant": {
+              "label": "Trader’s Cant",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "survival": {
+          "label": "Survival",
+          "advanced": true,
+          "descriptor": "Exploration",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "swim": {
+          "label": "Swim",
+          "advanced": false,
+          "descriptor": "Movement",
+          "characteristics": [
+            "S"
+          ],
+          "characteristic": "S",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "techUse": {
+          "label": "Tech-Use",
+          "advanced": true,
+          "descriptor": "Exploration",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "tracking": {
+          "label": "Tracking",
+          "advanced": true,
+          "descriptor": "Exploration",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "trade": {
+          "label": "Trade",
+          "advanced": true,
+          "descriptor": "Crafting, Exploration",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "archaeologist": {
+              "label": "Archaeologist",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "armourer": {
+              "label": "Armourer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Ag"
+            },
+            "astrographer": {
+              "label": "Astrographer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Ag"
+            },
+            "chymist": {
+              "label": "Chymist",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "cryptographer": {
+              "label": "Cryptographer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "explorator": {
+              "label": "Explorator",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "linguist": {
+              "label": "Linguist",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "remembrancer": {
+              "label": "Remembrancer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "scrimshawer": {
+              "label": "Scrimshawer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Ag"
+            },
+            "shipwright": {
+              "label": "Shipwright",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "soothsayer": {
+              "label": "Soothsayer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Fel"
+            },
+            "technomat": {
+              "label": "Technomat",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "trader": {
+              "label": "Trader",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Fel"
+            },
+            "voidfarer": {
+              "label": "Voidfarer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Ag"
+            }
+          }
+        },
+        "wrangling": {
+          "label": "Wrangling",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        }
+      },
+      "parryBonus": 0,
+      "bio": {
+        "gender": "",
+        "age": "",
+        "build": "",
+        "complexion": "",
+        "hair": "",
+        "quirks": "",
+        "superstition": "",
+        "mementos": "",
+        "notes": ""
+      },
+      "experience": {
+        "used": 4500,
+        "total": 5000
+      },
+      "advances": [],
+      "dynasty": "",
+      "shipRole": "",
+      "insanity": 0,
+      "corruption": 0
+    },
+    "npc": {
+      "wounds": {
+        "max": 0,
+        "value": 0,
+        "critical": 0,
+        "rolled": false
+      },
+      "initiative": {
+        "characteristic": "agility",
+        "base": "1d10"
+      },
+      "size": 4,
+      "characteristics": {
+        "weaponSkill": {
+          "label": "Weapon Skill",
+          "short": "WS",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "ballisticSkill": {
+          "label": "Ballistic Skill",
+          "short": "BS",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "strength": {
+          "label": "Strength",
+          "short": "S",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "toughness": {
+          "label": "Toughness",
+          "short": "T",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "agility": {
+          "label": "Agility",
+          "short": "Ag",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "intelligence": {
+          "label": "Intelligence",
+          "short": "Int",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "perception": {
+          "label": "Perception",
+          "short": "Per",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "willpower": {
+          "label": "Willpower",
+          "short": "WP",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "fellowship": {
+          "label": "Fellowship",
+          "short": "Fel",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        }
+      },
+      "fatigue": {
+        "max": 0,
+        "value": 0
+      },
+      "fate": {
+        "max": 0,
+        "value": 0,
+        "rolled": false
+      },
+      "psy": {
+        "rating": 0,
+        "sustained": 0,
+        "defaultPR": 0,
+        "class": "sanctioned",
+        "cost": 0,
+        "hasFocus": false
+      },
+      "backpack": {
+        "hasBackpack": false,
+        "name": "Backpack",
+        "isCombatVest": false,
+        "weight": {
+          "max": 30
+        }
+      },
+      "skills": {
+        "acrobatics": {
+          "label": "Acrobatics",
+          "advanced": true,
+          "descriptor": "Movement",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "awareness": {
+          "label": "Awareness",
+          "advanced": false,
+          "descriptor": "Exploration",
+          "characteristics": [
+            "Per"
+          ],
+          "characteristic": "Per",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "barter": {
+          "label": "Barter",
+          "advanced": false,
+          "descriptor": "Interaction",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "blather": {
+          "label": "Blather",
+          "advanced": true,
+          "descriptor": "Interaction",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "carouse": {
+          "label": "Carouse",
+          "advanced": false,
+          "descriptor": "",
+          "characteristics": [
+            "T"
+          ],
+          "characteristic": "T",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "charm": {
+          "label": "Charm",
+          "advanced": false,
+          "descriptor": "Interaction",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "chemUse": {
+          "label": "Chem-Use",
+          "advanced": true,
+          "descriptor": "Crafting, Investigation",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "ciphers": {
+          "label": "Ciphers",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "rogueTrader": {
+              "label": "Rogue Trader",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "mercenaryCant": {
+              "label": "Mercenary Cant",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "nobiliteFamily": {
+              "label": "Nobilite Family",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "astropathSign": {
+              "label": "Astropath Sign",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "underworld": {
+              "label": "Underworld",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "climb": {
+          "label": "Climb",
+          "advanced": false,
+          "descriptor": "Movement",
+          "characteristics": [
+            "S"
+          ],
+          "characteristic": "S",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "commerce": {
+          "label": "Commerce",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "command": {
+          "label": "Command",
+          "advanced": false,
+          "descriptor": "Interaction",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "commonLore": {
+          "label": "Common Lore",
+          "advanced": true,
+          "descriptor": "Investigation",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "adeptusArbites": {
+              "label": "Adeptus Arbites",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "adeptusAstraTelepathica": {
+              "label": "Adeptus Astra Telepathica",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "adeptusMechanicus": {
+              "label": "Adeptus Mechanicus",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "administratum": {
+              "label": "Administratum",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "ecclesiarchy": {
+              "label": "Ecclesiarchy",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "imperialCreed": {
+              "label": "Imperial Creed",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "imperialGuard": {
+              "label": "Imperial Guard",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "imperialNavy": {
+              "label": "Imperial Navy",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "imperium": {
+              "label": "Imperium",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "koronusExpanse": {
+              "label": "Koronus Expanse",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "navisNobilite": {
+              "label": "Navis Nobilite",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "rogueTraders": {
+              "label": "Rogue Traders",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "tech": {
+              "label": "Tech",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "war": {
+              "label": "War",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "concealment": {
+          "label": "Concealment",
+          "advanced": false,
+          "descriptor": "",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "contortionist": {
+          "label": "Contortionist",
+          "advanced": false,
+          "descriptor": "Movement",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "deceive": {
+          "label": "Deceive",
+          "advanced": false,
+          "descriptor": "Interaction",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "demolition": {
+          "label": "Demolition",
+          "advanced": true,
+          "descriptor": "Crafting",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "disguise": {
+          "label": "Disguise",
+          "advanced": false,
+          "descriptor": "",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "dodge": {
+          "label": "Dodge",
+          "advanced": false,
+          "descriptor": "",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "drive": {
+          "label": "Drive",
+          "advanced": true,
+          "descriptor": "Operator",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "groundVehicle": {
+              "label": "Ground Vehicle",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "skimmerHover": {
+              "label": "Skimmer/Hover",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "walker": {
+              "label": "Walker",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "evaluate": {
+          "label": "Evaluate",
+          "advanced": false,
+          "descriptor": "Investigation",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "forbiddenLore": {
+          "label": "Forbidden Lore",
+          "advanced": true,
+          "descriptor": "Investigation",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "adeptusMechanicus": {
+              "label": "Adeptus Mechanicus",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "archeotech": {
+              "label": "Archeotech",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "daemonology": {
+              "label": "Daemonology",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "heresy": {
+              "label": "Heresy",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "inquisition": {
+              "label": "The Inquisition",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "mutants": {
+              "label": "Mutants",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "navigators": {
+              "label": "Navigators",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "pirates": {
+              "label": "Pirates",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "psykers": {
+              "label": "Psykers",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "warp": {
+              "label": "The Warp",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "xenos": {
+              "label": "Xenos",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "gamble": {
+          "label": "Gamble",
+          "advanced": false,
+          "descriptor": "",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "inquiry": {
+          "label": "Inquiry",
+          "advanced": false,
+          "descriptor": "Investigation",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "interrogation": {
+          "label": "Interrogation",
+          "advanced": true,
+          "descriptor": "Investigation",
+          "characteristics": [
+            "WP"
+          ],
+          "characteristic": "WP",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "intimidate": {
+          "label": "Intimidate",
+          "advanced": false,
+          "descriptor": "Interaction",
+          "characteristics": [
+            "S",
+            "Int",
+            "Fel"
+          ],
+          "characteristic": "S",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "invocation": {
+          "label": "Invocation",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "WP"
+          ],
+          "characteristic": "WP",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "literacy": {
+          "label": "Literacy",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "logic": {
+          "label": "Logic",
+          "advanced": false,
+          "descriptor": "Investigation",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "medicae": {
+          "label": "Medicae",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "navigation": {
+          "label": "Navigation",
+          "advanced": true,
+          "descriptor": "Exploration",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "surface": {
+              "label": "Surface",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "stellar": {
+              "label": "Stellar",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "warp": {
+              "label": "Warp",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "performer": {
+          "label": "Performer",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Fel"
+          ],
+          "characteristic": "Fel",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "dancer": {
+              "label": "Dancer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "musician": {
+              "label": "Musician",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "singer": {
+              "label": "Singer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "storyteller": {
+              "label": "Storyteller",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "pilot": {
+          "label": "Pilot",
+          "advanced": true,
+          "descriptor": "Operator",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "personal": {
+              "label": "Personal",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "flyers": {
+              "label": "Flyers",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "spaceCraft": {
+              "label": "Space Craft",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "psyniscience": {
+          "label": "Psyniscience",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Per"
+          ],
+          "characteristic": "Per",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "scholasticLore": {
+          "label": "Scholastic Lore",
+          "advanced": true,
+          "descriptor": "Investigation",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "archaic": {
+              "label": "Archaic",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "astromancy": {
+              "label": "Astromancy",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "beasts": {
+              "label": "Beasts",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "bureaucracy": {
+              "label": "Bureaucracy",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "chymistry": {
+              "label": "Chymistry",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "cryptology": {
+              "label": "Cryptology",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "heraldry": {
+              "label": "Heraldry",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "imperialWarrants": {
+              "label": "Imperial Warrants",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "imperialCreed": {
+              "label": "Imperial Creed",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "judgement": {
+              "label": "Judgement",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "legend": {
+              "label": "Legend",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "navisNobilite": {
+              "label": "Navis Nobilite",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "numerology": {
+              "label": "Numerology",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "occult": {
+              "label": "Occult",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "philosophy": {
+              "label": "Philosophy",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "tacticaImperialis": {
+              "label": "Tactica Imperialis",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "scrutiny": {
+          "label": "Scrutiny",
+          "advanced": false,
+          "descriptor": "",
+          "characteristics": [
+            "Per"
+          ],
+          "characteristic": "Per",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "search": {
+          "label": "Search",
+          "advanced": false,
+          "descriptor": "Exploration",
+          "characteristics": [
+            "Per"
+          ],
+          "characteristic": "Per",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "secretTongue": {
+          "label": "Secret Tongue",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "administratum": {
+              "label": "Administratum",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "ecclesiarchy": {
+              "label": "Ecclesiarchy",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "military": {
+              "label": "Military",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "navigator": {
+              "label": "Navigator",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "rogueTrader": {
+              "label": "Rogue Trader",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "tech": {
+              "label": "Tech",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "underdeck": {
+              "label": "Underdeck",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "security": {
+          "label": "Security",
+          "advanced": true,
+          "descriptor": "Exploration",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "shadowing": {
+          "label": "Shadowing",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "silentMove": {
+          "label": "Silent Move",
+          "advanced": false,
+          "descriptor": "Movement",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "sleightOfHand": {
+          "label": "Sleight of Hand",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Ag"
+          ],
+          "characteristic": "Ag",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "speakLanguage": {
+          "label": "Speak Language",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "eldar": {
+              "label": "Eldar",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "exploratorBinary": {
+              "label": "Explorator Binary",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "highGothic": {
+              "label": "High Gothic",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "lowGothic": {
+              "label": "Low Gothic",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "ork": {
+              "label": "Ork",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "technaLingua": {
+              "label": "Techna-Lingua",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            },
+            "tradersCant": {
+              "label": "Trader’s Cant",
+              "advance": 0,
+              "cost": 0,
+              "taken": false
+            }
+          }
+        },
+        "survival": {
+          "label": "Survival",
+          "advanced": true,
+          "descriptor": "Exploration",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "swim": {
+          "label": "Swim",
+          "advanced": false,
+          "descriptor": "Movement",
+          "characteristics": [
+            "S"
+          ],
+          "characteristic": "S",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "techUse": {
+          "label": "Tech-Use",
+          "advanced": true,
+          "descriptor": "Exploration",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "tracking": {
+          "label": "Tracking",
+          "advanced": true,
+          "descriptor": "Exploration",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        },
+        "trade": {
+          "label": "Trade",
+          "advanced": true,
+          "descriptor": "Crafting, Exploration",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": true,
+          "specialities": {
+            "archaeologist": {
+              "label": "Archaeologist",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "armourer": {
+              "label": "Armourer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Ag"
+            },
+            "astrographer": {
+              "label": "Astrographer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Ag"
+            },
+            "chymist": {
+              "label": "Chymist",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "cryptographer": {
+              "label": "Cryptographer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "explorator": {
+              "label": "Explorator",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "linguist": {
+              "label": "Linguist",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "remembrancer": {
+              "label": "Remembrancer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "scrimshawer": {
+              "label": "Scrimshawer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Ag"
+            },
+            "shipwright": {
+              "label": "Shipwright",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "soothsayer": {
+              "label": "Soothsayer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Fel"
+            },
+            "technomat": {
+              "label": "Technomat",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Int"
+            },
+            "trader": {
+              "label": "Trader",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Fel"
+            },
+            "voidfarer": {
+              "label": "Voidfarer",
+              "advance": 0,
+              "cost": 0,
+              "taken": false,
+              "characteristic": "Ag"
+            }
+          }
+        },
+        "wrangling": {
+          "label": "Wrangling",
+          "advanced": true,
+          "descriptor": "",
+          "characteristics": [
+            "Int"
+          ],
+          "characteristic": "Int",
+          "advance": 0,
+          "basicUntrained": false,
+          "isSpecialist": false,
+          "specialities": {},
+          "cost": 0
+        }
+      },
+      "parryBonus": 0,
+      "faction": "",
+      "subfaction": "",
+      "type": "troop",
+      "threatLevel": 0,
+      "description": ""
+    },
+    "vehicle": {
+      "wounds": {
+        "max": 0,
+        "value": 0,
+        "critical": 0,
+        "rolled": false
+      },
+      "initiative": {
+        "characteristic": "agility",
+        "base": "1d10"
+      },
+      "size": 4,
+      "characteristics": {
+        "weaponSkill": {
+          "label": "Weapon Skill",
+          "short": "WS",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "ballisticSkill": {
+          "label": "Ballistic Skill",
+          "short": "BS",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "strength": {
+          "label": "Strength",
+          "short": "S",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "toughness": {
+          "label": "Toughness",
+          "short": "T",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "agility": {
+          "label": "Agility",
+          "short": "Ag",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "intelligence": {
+          "label": "Intelligence",
+          "short": "Int",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "perception": {
+          "label": "Perception",
+          "short": "Per",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "willpower": {
+          "label": "Willpower",
+          "short": "WP",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        },
+        "fellowship": {
+          "label": "Fellowship",
+          "short": "Fel",
+          "base": 0,
+          "advance": 0,
+          "modifier": 0,
+          "unnatural": 0,
+          "bonusModifier": 0,
+          "damage": 0,
+          "cost": 0
+        }
+      },
+      "front": "",
+      "side": "",
+      "rear": "",
+      "availability": "",
+      "speed": {
+        "cruising": 0,
+        "tactical": 0
+      },
+      "crew": "",
+      "manoeuverability": 0,
+      "carryingCapacity": 0,
+      "integrity": {
+        "max": 0,
+        "value": 0,
+        "critical": 0
+      },
+      "faction": "",
+      "subfaction": "",
+      "type": "troop",
+      "threatLevel": 0,
+      "description": ""
+    },
+    "starship": {
+      "hull": {
+        "name": "",
+        "class": "frigate",
+        "sp": 0
+      },
+      "base": {
+        "speed": 0,
+        "manoeuvrability": 0,
+        "detection": 0,
+        "armour": 0,
+        "armourFore": 0,
+        "hullIntegrity": 0,
+        "turretRating": 0,
+        "space": 0,
+        "voidShields": 0,
+        "crewPopulationMax": 100,
+        "moraleMax": 100,
+        "weaponCapacity": {
+          "prow": 0,
+          "dorsal": 0,
+          "port": 0,
+          "starboard": 0,
+          "keel": 0
+        }
+      },
+      "npcProfile": false,
+      "hullIntegrity": {
+        "value": 0
+      },
+      "crewPopulation": {
+        "value": 100
+      },
+      "morale": {
+        "value": 100
+      },
+      "crewRating": 30,
+      "shipPoints": {
+        "available": 0
+      },
+      "initiative": {
+        "base": "1d10"
+      },
+      "conditions": {
+        "sensorsDamaged": false,
+        "thrusters": "none",
+        "engines": "none"
+      },
+      "shieldsRemaining": 0,
+      "description": "",
+      "notes": ""
+    },
+    "dynasty": {
+      "profitFactor": {
+        "starting": 40,
+        "current": 40
+      },
+      "shipPoints": {
+        "starting": 50
+      },
+      "warrantHolder": "",
+      "warrantPath": [],
+      "overstretch": [],
+      "log": [],
+      "countCorruption": false,
+      "campaignDate": "",
+      "quarter": "",
+      "description": ""
+    }
+  },
+  "Item": {
+    "ammunition": {
+      "craftsmanship": "common",
+      "availability": "common",
+      "weight": 0,
+      "equipped": false,
+      "inBackpack": false,
+      "description": "",
+      "source": "",
+      "damage": "",
+      "damageType": "",
+      "penetration": "",
+      "special": {},
+      "range": "",
+      "attackType": "",
+      "attackBonus": 0,
+      "rateOfFire": {
+        "single": 1,
+        "burst": 0,
+        "full": 0
+      },
+      "target": "",
+      "effect": "",
+      "backpack": {
+        "inBackpack": false
+      },
+      "container": true,
+      "containerTypes": [
+        "attackSpecial"
+      ],
+      "weaponType": ""
+    },
+    "armour": {
+      "craftsmanship": "common",
+      "availability": "common",
+      "weight": 0,
+      "equipped": false,
+      "inBackpack": false,
+      "description": "",
+      "source": "",
+      "backpack": {
+        "inBackpack": false
+      },
+      "type": "",
+      "armourPoints": {
+        "head": 0,
+        "leftArm": 0,
+        "rightArm": 0,
+        "body": 0,
+        "leftLeg": 0,
+        "rightLeg": 0
+      },
+      "container": true,
+      "containerTypes": [
+        "armourModification"
+      ],
+      "maxAgility": 0
+    },
+    "armourModification": {
+      "craftsmanship": "common",
+      "availability": "common",
+      "weight": 0,
+      "equipped": false,
+      "inBackpack": false,
+      "description": "",
+      "source": "",
+      "backpack": {
+        "inBackpack": false
+      }
+    },
+    "attackSpecial": {
+      "description": "",
+      "source": "",
+      "enabled": true,
+      "hasLevel": false,
+      "level": 0
+    },
+    "consumable": {
+      "craftsmanship": "common",
+      "availability": "common",
+      "weight": 0,
+      "equipped": false,
+      "inBackpack": false,
+      "description": "",
+      "source": "",
+      "backpack": {
+        "inBackpack": false
+      }
+    },
+    "criticalInjury": {
+      "description": "",
+      "source": "",
+      "type": "impact",
+      "part": "body"
+    },
+    "cybernetic": {
+      "craftsmanship": "common",
+      "availability": "common",
+      "weight": 0,
+      "equipped": false,
+      "inBackpack": false,
+      "description": "",
+      "source": "",
+      "backpack": {
+        "inBackpack": false
+      },
+      "type": "",
+      "armourPoints": {
+        "head": 0,
+        "leftArm": 0,
+        "rightArm": 0,
+        "body": 0,
+        "leftLeg": 0,
+        "rightLeg": 0
+      },
+      "hasArmourPoints": false
+    },
+    "drug": {
+      "craftsmanship": "common",
+      "availability": "common",
+      "weight": 0,
+      "equipped": false,
+      "inBackpack": false,
+      "description": "",
+      "source": "",
+      "backpack": {
+        "inBackpack": false
+      },
+      "duration": "",
+      "effects": [],
+      "sideEffects": [],
+      "addiction": "",
+      "poison": false,
+      "doses": 1
+    },
+    "enemy": {
+      "description": "",
+      "source": "",
+      "name": "",
+      "modifier": 0
+    },
+    "forceField": {
+      "craftsmanship": "common",
+      "availability": "common",
+      "weight": 0,
+      "equipped": false,
+      "inBackpack": false,
+      "description": "",
+      "source": "",
+      "target": "",
+      "effect": "",
+      "backpack": {
+        "inBackpack": false
+      },
+      "protectionRating": 0,
+      "activated": false,
+      "overloaded": false
+    },
+    "gear": {
+      "craftsmanship": "common",
+      "availability": "common",
+      "weight": 0,
+      "equipped": false,
+      "inBackpack": false,
+      "description": "",
+      "source": "",
+      "target": "",
+      "effect": "",
+      "backpack": {
+        "inBackpack": false
+      }
+    },
+    "journalEntry": {
+      "description": "",
+      "source": "",
+      "time": "",
+      "place": ""
+    },
+    "malignancy": {
+      "description": "",
+      "source": ""
+    },
+    "mentalDisorder": {
+      "description": "",
+      "source": ""
+    },
+    "mutation": {
+      "description": "",
+      "source": ""
+    },
+    "peer": {
+      "description": "",
+      "source": "",
+      "name": "",
+      "modifier": 0
+    },
+    "psychicPower": {
+      "description": "",
+      "source": "",
+      "damage": "",
+      "damageType": "",
+      "penetration": "",
+      "special": {},
+      "range": "",
+      "attackType": "",
+      "attackBonus": 0,
+      "rateOfFire": {
+        "single": 1,
+        "burst": 0,
+        "full": 0
+      },
+      "target": {
+        "bonus": 0,
+        "useSkill": false,
+        "characteristic": "willpower",
+        "skill": "None",
+        "opposedBonus": 0,
+        "isOpposed": false,
+        "useOpposedSkill": false,
+        "opposed": "willpower",
+        "opposedSkill": "None"
+      },
+      "effect": "",
+      "container": true,
+      "containerTypes": [
+        "attackSpecial"
+      ],
+      "cost": 0,
+      "prerequisites": "",
+      "sustained": "No",
+      "discipline": "",
+      "subtype": "Concentration",
+      "noTest": false,
+      "noPhenomena": false,
+      "action": "Half Action"
+    },
+    "storageLocation": {
+      "description": "",
+      "source": "",
+      "location": "",
+      "container": true,
+      "containerTypes": [
+        "ammunition",
+        "armour",
+        "armourModification",
+        "cybernetic",
+        "consumable",
+        "drug",
+        "forceField",
+        "gear",
+        "tool",
+        "weapon",
+        "weaponModification"
+      ]
+    },
+    "talent": {
+      "description": "",
+      "source": "",
+      "prerequisites": "",
+      "benefit": "",
+      "cost": 0
+    },
+    "tool": {
+      "craftsmanship": "common",
+      "availability": "common",
+      "weight": 0,
+      "equipped": false,
+      "inBackpack": false,
+      "description": "",
+      "source": "",
+      "target": "",
+      "effect": "",
+      "backpack": {
+        "inBackpack": false
+      }
+    },
+    "trait": {
+      "description": "",
+      "source": "",
+      "level": 0
+    },
+    "weapon": {
+      "craftsmanship": "common",
+      "availability": "common",
+      "weight": 0,
+      "equipped": false,
+      "inBackpack": false,
+      "description": "",
+      "source": "",
+      "damage": "",
+      "damageType": "",
+      "penetration": "",
+      "special": {},
+      "range": "",
+      "attackType": "",
+      "attackBonus": 0,
+      "rateOfFire": {
+        "single": 1,
+        "burst": 0,
+        "full": 0
+      },
+      "target": "",
+      "effect": "",
+      "backpack": {
+        "inBackpack": false
+      },
+      "container": true,
+      "containerTypes": [
+        "weaponModification",
+        "attackSpecial",
+        "ammunition"
+      ],
+      "class": "",
+      "type": "",
+      "reload": "",
+      "clip": {
+        "max": 0,
+        "value": 0
+      },
+      "modifications": []
+    },
+    "weaponModification": {
+      "craftsmanship": "common",
+      "availability": "common",
+      "weight": 0,
+      "equipped": false,
+      "inBackpack": false,
+      "description": "",
+      "source": "",
+      "damage": "",
+      "damageType": "",
+      "penetration": "",
+      "special": {},
+      "range": "",
+      "attackType": "",
+      "attackBonus": 0,
+      "rateOfFire": {
+        "single": 1,
+        "burst": 0,
+        "full": 0
+      },
+      "backpack": {
+        "inBackpack": false
+      }
+    },
+    "shipComponent": {
+      "description": "",
+      "source": "",
+      "hullClasses": [],
+      "powerUsed": 0,
+      "space": 0,
+      "sp": 0,
+      "preinstalled": false,
+      "includedWithHull": false,
+      "craftsmanship": "common",
+      "craftChoices": [],
+      "state": "intact",
+      "powered": true,
+      "depressurised": false,
+      "onFire": false,
+      "category": "",
+      "essential": false,
+      "origin": "standard",
+      "powerGenerated": 0,
+      "external": false,
+      "maxPerShip": 0,
+      "availability": "",
+      "modifiers": {},
+      "conditionalModifiers": []
+    },
+    "shipWeapon": {
+      "description": "",
+      "source": "",
+      "hullClasses": [],
+      "powerUsed": 0,
+      "space": 0,
+      "sp": 0,
+      "preinstalled": false,
+      "includedWithHull": false,
+      "craftsmanship": "common",
+      "craftChoices": [],
+      "state": "intact",
+      "powered": true,
+      "depressurised": false,
+      "onFire": false,
+      "weaponClass": "macrobattery",
+      "location": "dorsal",
+      "allowedSlots": [],
+      "strength": 1,
+      "damage": "1d10",
+      "critRating": 0,
+      "range": 0,
+      "ammo": {
+        "value": 0,
+        "max": 0
+      },
+      "loaded": true,
+      "squadrons": {
+        "value": 0,
+        "max": 0,
+        "ready": 0
+      },
+      "plasmaAccelerated": false
+    },
+    "ordnance": {
+      "description": "",
+      "source": "",
+      "kind": "torpedo_warhead",
+      "warhead": "",
+      "speed": 0,
+      "range": 0,
+      "damage": "",
+      "critRating": 0,
+      "terminalPenetration": 0,
+      "torpedoRating": 0,
+      "ignoresShields": false,
+      "ignoresArmour": false,
+      "role": "",
+      "craftRating": 0,
+      "squadronSize": 0,
+      "availability": "",
+      "quantity": 0
+    },
+    "originPath": {
+      "description": "",
+      "source": "",
+      "optionId": "",
+      "stage": "homeWorld",
+      "column": 0,
+      "characteristics": {},
+      "grants": {},
+      "wounds": {},
+      "fate": {},
+      "insanity": "",
+      "corruption": "",
+      "profitFactor": 0,
+      "applied": false
+    },
+    "career": {
+      "description": "",
+      "source": "",
+      "careerId": "",
+      "starting": {},
+      "characteristicAdvances": {},
+      "ranks": [],
+      "creation": {},
+      "applied": false
+    },
+    "navigatorPower": {
+      "description": "",
+      "source": "",
+      "level": "novice",
+      "testCharacteristic": "willpower",
+      "testModifier": 0,
+      "opposed": "",
+      "action": "Half Action",
+      "gaze": false,
+      "sustained": false,
+      "levels": {},
+      "cost": 0
+    },
+    "alternateRank": {
+      "description": "",
+      "source": "",
+      "rankId": "",
+      "kind": "alternateRank",
+      "careers": [],
+      "minRank": 0,
+      "onlyAtThisRank": false,
+      "requirements": [],
+      "xpCost": 0,
+      "entryBenefits": [],
+      "advances": [],
+      "takenAtRank": 0,
+      "applied": false
+    },
+    "endeavour": {
+      "description": "",
+      "source": "",
+      "size": "lesser",
+      "achievementPointsRequired": 900,
+      "achievementPoints": 0,
+      "reward": 1,
+      "themes": "",
+      "status": "active"
+    },
+    "colony": {
+      "description": "",
+      "source": "",
+      "colonyType": "researchMission",
+      "characteristics": {
+        "size": 1,
+        "complacency": 1,
+        "order": 1,
+        "productivity": 1,
+        "piety": 1
+      },
+      "upgrades": [],
+      "leader": "",
+      "leaderBonus": 4,
+      "representative": "",
+      "contract": false,
+      "contractExtra": 0,
+      "profitFactorInvested": 0,
+      "harvesting": "",
+      "abundance": 0,
+      "specialResource": false,
+      "awaitingInfrastructure": false,
+      "growthBonus": 0,
+      "status": "active"
+    },
+    "misfortune": {
+      "description": "",
+      "source": "",
+      "severity": "nuisance",
+      "profitFactorLoss": 1,
+      "status": "active"
+    },
+    "dynastyAsset": {
+      "description": "",
+      "source": "",
+      "category": "profit",
+      "kind": "",
+      "location": "",
+      "value": 0,
+      "legitimacy": 0,
+      "renown": 0,
+      "renownFloor": 0,
+      "renownPerValue": 0,
+      "countsForStanding": true,
+      "income": "",
+      "valuedBy": "",
+      "immuneToCorruption": false
+    },
+    "faction": {
+      "description": "",
+      "source": "",
+      "group": "",
+      "opinion": "indifferent",
+      "leader": "",
+      "contacts": "",
+      "goal": "",
+      "allies": "",
+      "enemies": "",
+      "notes": ""
+    },
+    "shipComplication": {
+      "description": "",
+      "source": "",
+      "kind": "past_history",
+      "spCost": 0,
+      "modifiers": {}
+    }
+  }
+}

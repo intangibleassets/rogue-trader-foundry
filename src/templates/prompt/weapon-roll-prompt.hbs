@@ -1,0 +1,158 @@
+{{rtlog this}}
+<div class="dialog-content">
+    <form class="rt-wrapper" autocomplete="off">
+        <div class="rt-attack">
+            {{> systems/rogue-trader/templates/prompt/partial/attack-header.hbs actor=this.sourceActor title="Weapon Attack"}}
+
+            {{#if weaponSelect}}
+                {{> systems/rogue-trader/templates/prompt/partial/attack-selection-table.hbs rows=weapons selectClass="weapon-select"}}
+            {{else}}
+                <div class="rt-panel rt-grid-col-6">
+                    <div class="rt-field__wrapper">
+                        <span class="rt-field__span">Weapon</span>
+                        <span class="rt-field__span">{{weapon.name}}</span>
+                    </div>
+                    {{#if weapon.usesAmmo}}
+                        <div class="rt-field__wrapper">
+                            <span class="rt-field__span">Ammunition</span>
+                            <span class="rt-field__span">{{ammoText}}</span>
+                        </div>
+                    {{/if}}
+                    {{#each weapon.items as |item|}}
+                        {{#if item.isAttackSpecial}}
+                            <div class="rt-field__wrapper">
+                                <span class="rt-field__span">Special</span>
+                                <span class="rt-field__span">{{item.name}}</span>
+                            </div>
+                        {{/if}}
+                    {{/each}}
+                    {{#each weapon.items as |item|}}
+                        {{#if item.isWeaponModification}}
+                            <div class="rt-field__wrapper">
+                                <span class="rt-field__span">Modification</span>
+                                <span class="rt-field__span">{{item.name}}</span>
+                            </div>
+                        {{/if}}
+                    {{/each}}
+                </div>
+            {{/if}}
+
+            <div class="rt-panel rt-grid-col-6">
+                <div class="rt-header">
+                    <div class="rt-header__info">
+                        <div class="rt-header__item-wrapper--span-4 rt-header__borderless">
+                            <span class="rt-header__subtitle">Attack</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Base ({{baseChar}})</span>
+                    <span class="rt-field__span">{{baseTarget}}</span>
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Attack Type{{#if weapon.usesAmmo}}
+                            ({{fireRate}}
+                            hit(s) max){{/if}}</span>
+                    <select class="rt-field__input" name="action" id="action">
+                        {{selectOptions actions selected=this.action}}
+                    </select>
+                </div>
+                {{#if this.isCalledShot}}
+                    <div class="rt-field__wrapper">
+                        <span class="rt-field__span">Called Shot Location</span>
+                        <select class="rt-field__input" name="calledShotLocation" id="calledShotLocation">
+                            {{selectOptions locations selected=this.calledShotLocation}}
+                        </select>
+                    </div>
+                {{/if}}
+                {{#if weapon.isRanged}}
+                    <div class="rt-field__wrapper">
+                        <span class="rt-field__span">Firing from a vehicle</span>
+                        <select class="rt-field__input" name="vehicleMove">{{selectOptions vehicleMoves selected=vehicleMove}}</select>
+                    </div>
+                {{/if}}
+                {{#if this.hasOvercharge}}
+                    <div class="rt-field__wrapper">
+                        <span class="rt-field__span">Overcharge (adds its rating to Damage; the shot gains Overheats)</span>
+                        <span class="rt-field__input check">
+                            <input data-dtype="Boolean" type="checkbox" name="overcharge" {{checked this.overcharge}} />
+                        </span>
+                    </div>
+                {{/if}}
+                {{#if this.modifiers.attack}}
+                    <div class="rt-field__wrapper">
+                        <span class="rt-field__span">Attack Modifier</span>
+                        <span class="rt-field__span">{{modifiers.attack}}</span>
+                    </div>
+                {{/if}}
+            </div>
+            <div class="rt-panel spacer rt-grid-col-6">
+                <div class="rt-header">
+                    <div class="rt-header__info">
+                        <div class="rt-header__item-wrapper--span-4 rt-header__borderless">
+                            <span class="rt-header__subtitle">Modifiers</span>
+                        </div>
+                    </div>
+                </div>
+                {{#with this.modifiers}}
+                    <div class="rt-field__wrapper">
+                        <span class="rt-field__span">Difficulty</span>
+                        <select class="rt-field__input" data-dtype="Number" name="modifiers.difficulty">
+                            {{selectOptions @root.difficulties selected=difficulty}}
+                        </select>
+                    </div>
+                    {{#if @root.canAim}}
+                        <div class="rt-field__wrapper">
+                            <span class="rt-field__span">Aim</span>
+                            <select class="rt-field__input" data-dtype="Number" name="modifiers.aim">
+                                {{selectOptions @root.aims selected=aim}}
+                            </select>
+                        </div>
+                    {{/if}}
+                    <div class="rt-field__wrapper">
+                        <span class="rt-field__span">Modifier</span>
+                        <input class="rt-field__input" type="number" data-dtype="Number" name="modifiers.modifier" value="{{modifier}}" />
+                    </div>
+                {{/with}}
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Two weapons</span>
+                    <select class="rt-field__input" name="twoWeapon">{{selectOptions this.twoWeaponModes selected=this.twoWeapon}}</select>
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Assisting characters (0-2)</span>
+                    <input class="rt-field__input" type="number" data-dtype="Number" name="helpers" value="{{this.helpers}}" min="0" max="2" />
+                </div>
+                {{#each this.situationList as |s|}}
+                    <div class="rt-field__wrapper">
+                        <span class="rt-field__span">{{s.label}}</span>
+                        <span class="rt-field__input check"><input type="checkbox" data-dtype="Boolean" name="situations.{{s.key}}" {{checked s.checked}} /></span>
+                    </div>
+                {{/each}}
+                {{#each this.conditionNotes as |n|}}
+                    <div class="rt-field__wrapper"><span class="rt-field__span">{{n}}</span></div>
+                {{/each}}
+                {{#if this.weapon.isRanged}}
+                    <div class="rt-field__wrapper">
+                        <span class="rt-field__span">Distance</span>
+                        <input class="rt-field__input" type="number" data-dtype="Number" name="distance" id="distance" value="{{this.distance}}" />
+                    </div>
+                    <div class="rt-field__wrapper">
+                        <span class="rt-field__span">{{rangeName}}</span>
+                        <span class="rt-field__span">{{rangeBonus}}</span>
+                    </div>
+                {{/if}}
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="dialog-buttons">
+    <button class="dialog-button roll default" data-button="roll" id="attack-roll">
+        <i class="rt-material">casino</i>
+        Roll
+    </button>
+    <button class="dialog-button cancel" data-button="cancel" id="attack-cancel">
+        <i class="rt-material">close</i>
+        Cancel
+    </button>
+</div>

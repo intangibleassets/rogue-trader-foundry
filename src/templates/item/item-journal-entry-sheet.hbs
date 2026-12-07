@@ -1,0 +1,27 @@
+<div class="rt-wrapper">
+    <form class="rt-item" autocomplete="off">
+        <div class="rt-panel rt-grid-col-6">
+            <div class="rt-header">
+                <div class="rt-header__info">
+                    <div class="rt-header__logo rt-header__item-wrapper--span-4" style="min-height:50px"></div>
+                    <div class="rt-header__item-wrapper--span-4">
+                        <span class="rt-header__title">Name</span>
+                        <input class="rt-header__input" name="name" type="text" value="{{item.name}}" />
+                    </div>
+                    <div class="rt-header__item-wrapper--span-2">
+                        <span class="rt-header__title">Date</span>
+                        <input class="rt-header__input" name="system.time" type="date" value="{{item.system.time}}" />
+                    </div>
+                    <div class="rt-header__item-wrapper--span-2">
+                        <span class="rt-header__title">Place</span>
+                        <input class="rt-header__input" name="system.place" type="text" value="{{item.system.place}}" />
+                    </div>
+                    <div class="rt-header__item-wrapper--text-area">
+                        <span class="rt-header__title">Entry</span>
+                        <textarea class="rt-header__textarea" name="system.description">{{item.system.description}}</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

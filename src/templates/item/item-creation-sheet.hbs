@@ -1,0 +1,46 @@
+<form class="rt-wrapper rt-item" autocomplete="off">
+    <div class="rt-header rt-panel">
+        <div class="rt-header__info">
+            <div class="rt-header__logo rt-header__item-wrapper--span-2">
+                <img class="rt-header__logo-image-small" src="{{item.img}}" data-edit="img" alt="{{item.name}}" title="{{item.name}}" />
+            </div>
+            <div class="rt-header__item-wrapper--span-4">
+                <span class="rt-header__title">{{#if isCareer}}Career{{else if isAlternate}}{{#if (eq system.kind "eliteAdvancePackage")}}Elite Advance Package{{else}}Alternate Rank{{/if}}{{else if isNavigator}}Navigator Power{{else}}{{system.stage}}{{/if}}</span>
+                <input class="rt-header__input" name="name" type="text" value="{{item.name}}" />
+            </div>
+            <div class="rt-header__item-wrapper--span-2">
+                <span class="rt-header__title">Source</span>
+                <span class="rt-header__input">{{system.source}}</span>
+            </div>
+        </div>
+    </div>
+    {{#if isNavigator}}
+        <div class="rt-panel">
+            <div class="rt-settings__row">
+                <span class="rt-settings__label">Mastery</span>
+                <select class="rt-settings__select" name="system.level">{{selectOptions levels selected=system.level}}</select>
+            </div>
+        </div>
+    {{/if}}
+    <div class="rt-panel">
+        <div class="rt-roll__label">{{{system.description}}}</div>
+    </div>
+    {{#if isAlternate}}
+        {{#unless (eq system.kind "eliteAdvancePackage")}}
+            <div class="rt-panel">
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Replaces the career's rank (0 = not taken)</span>
+                    <input class="rt-settings__input" type="number" name="system.takenAtRank" value="{{system.takenAtRank}}" data-dtype="Number" min="0" />
+                </div>
+            </div>
+        {{/unless}}
+    {{/if}}
+    {{#if (or isCareer isAlternate)}}
+        {{#each ranks as |r|}}
+            <div class="rt-panel">
+                <h1 class="rt-panel__header">Rank {{r.rank}}</h1>
+                <div class="rt-roll__label">{{#each r.advances}}{{this}}{{#unless @last}}; {{/unless}}{{/each}}</div>
+            </div>
+        {{/each}}
+    {{/if}}
+</form>

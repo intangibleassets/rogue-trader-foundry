@@ -1,0 +1,28 @@
+<div class="rt-panel rt-grid-col-6">
+    <h1 class="rt-panel__header">Navigator Powers</h1>
+    <div class="rt-table--border rt-navpowertable--border">
+        <div class="table-row--head">
+            <div class="table-cell">Power</div>
+            <div class="table-cell">Mastery</div>
+            <div class="table-cell">Test</div>
+            <div class="table-cell--last">
+                <label class="rt-control-button item-create" data-type="navigatorPower" title="Add a Navigator power"><span class="rt-control-button__span material-icons">add_circle</span></label>
+            </div>
+        </div>
+        {{#each actor.items as |item|}}
+            {{#if (eq item.type "navigatorPower")}}
+                <div class="table-row">
+                    <div class="table-cell">
+                        <button class="navigator-roll" type="button" data-item-id="{{item.id}}">{{item.name}}</button>
+                    </div>
+                    <div class="table-cell">{{item.system.level}}</div>
+                    <div class="table-cell">{{#if item.system.testCharacteristic}}{{item.system.testCharacteristic}}{{else}}no test{{/if}}{{#if item.system.gaze}} (gaze){{/if}}</div>
+                    <div class="table-cell--last">
+                        <label class="rt-control-button item-edit" data-item-id="{{item.id}}"><span class="rt-control-button__span material-icons">edit</span></label>
+                        <label class="rt-control-button item-delete" data-item-id="{{item.id}}"><span class="rt-control-button__span material-icons">delete</span></label>
+                    </div>
+                </div>
+            {{/if}}
+        {{/each}}
+    </div>
+</div>

@@ -1,0 +1,19 @@
+{
+    "semi": true,
+    "bracketSpacing": true,
+    "bracketSameLine": true,
+    "trailingComma": "all",
+    "singleQuote": true,
+    "quoteProps": "consistent",
+    "endOfLine": "lf",
+    "printWidth": 160,
+    "tabWidth": 4,
+    "overrides": [
+        {
+            "files": ["**/*.hbs"],
+            "options": {
+                "singleQuote": false
+            }
+        }
+    ]
+}

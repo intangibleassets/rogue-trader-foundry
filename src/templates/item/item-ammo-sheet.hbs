@@ -1,0 +1,46 @@
+<div class="rt-wrapper">
+    <form class="rt-item" autocomplete="off">
+        <div class="rt-panel rt-grid-col-6">
+            <div class="rt-header">
+                <div class="rt-header__info">
+                    <div class="rt-header__logo rt-header__item-wrapper--span-4">
+                        <img class="rt-header__logo-image" src="{{item.img}}" data-edit="img" alt="{{item.name}}" title="{{item.name}}" />
+                    </div>
+                    <div class="rt-header__item-wrapper--span-4">
+                        <span class="rt-header__title">Name</span>
+                        <input class="rt-header__input" name="name" type="text" value="{{item.name}}" />
+                    </div>
+                    <div class="rt-header__item-wrapper">
+                        <span class="rt-header__title">Source</span>
+                        <input class="rt-header__input" name="system.source" type="text" value="{{item.system.source}}" />
+                    </div>
+                    <div class="rt-header__item-wrapper--span-2">
+                        <span class="rt-header__title">Availability</span>
+                        <select class="rt-header__select" name="system.availability">
+                            {{selectOptions (arrayToObject rt.items.availability) selected=item.system.availability}}
+                        </select>
+                    </div>
+                    <div class="rt-header__item-wrapper">
+                        <span class="rt-header__title">In Backpack</span>
+                        <input name="system.backpack.inBackpack" type="checkbox" data-dtype="Boolean" {{checked
+                            item.system.backpack.inBackpack}}/>
+                    </div>
+                    <div class="rt-header__item-wrapper">
+                        <span class="rt-header__title">Weight</span>
+                        <input class="rt-header__input" name="system.weight" type="number" data-dtype="Number"
+                               value="{{item.system.weight}}" />
+                    </div>
+                    <div class="rt-header__item-wrapper--span-3">
+                        <span class="rt-header__title">Weapon Types</span>
+                        <input name="system.weaponType" type="text" value="{{item.system.weaponType}}" />
+                    </div>
+                    <div class="rt-header__item-wrapper--span-4">
+                        <span class="rt-header__title">Effect</span>
+                        <textarea class="rt-header__textarea" name="system.effect">{{item.system.effect}}</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+

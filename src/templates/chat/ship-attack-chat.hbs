@@ -1,0 +1,43 @@
+<div class="rt-wrapper">
+    <div class="rt-chat">
+        <h2>{{ship}}: {{weapon}}</h2>
+        <div class="rt-roll__label">{{gunner}}{{#if targetName}} at {{targetName}}{{/if}}</div>
+        <div class="rt-roll__row">
+            <span class="rt-roll__label">Target</span>
+            <span class="rt-roll__value">{{target}} ({{#if (gte modifierTotal 0)}}+{{/if}}{{modifierTotal}})</span>
+        </div>
+        <div class="rt-roll__row">
+            <span class="rt-roll__label">Roll</span>
+            <span class="rt-roll__value">{{roll}}</span>
+        </div>
+        {{#if success}}
+            <div class="rt-roll__success"><span>Hit with {{dos}} degree(s) of success</span></div>
+            {{#if resolved}}
+                {{#if batteryRolls}}
+                <div class="rt-roll__row">
+                    <span class="rt-roll__label">Battery tests</span>
+                    <span class="rt-roll__value">{{batteryRolls}}</span>
+                </div>
+                {{/if}}
+                <div class="rt-roll__row">
+                    <span class="rt-roll__label">Hits</span>
+                    <span class="rt-roll__value">{{hits}}</span>
+                </div>
+                <div class="rt-roll__row">
+                    <span class="rt-roll__label">Damage per hit</span>
+                    <span class="rt-roll__value">{{#each damageRolls}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</span>
+                </div>
+                {{#if critical}}
+                    <div class="rt-roll__notice"><span>Critical hit ({{critNote}})</span></div>
+                {{/if}}
+                <div class="rt-roll__controls-1">
+                    <button class="ship-apply-damage" type="button">Apply to target</button>
+                </div>
+            {{else}}
+                <div class="rt-roll__label">Resolve {{weaponClass}} effects by their own rules.</div>
+            {{/if}}
+        {{else}}
+            <div class="rt-roll__fail"><span>Miss with {{dof}} degree(s) of failure</span></div>
+        {{/if}}
+    </div>
+</div>

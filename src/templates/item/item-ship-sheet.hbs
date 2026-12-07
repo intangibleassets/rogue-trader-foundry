@@ -1,0 +1,150 @@
+<form class="rt-wrapper rt-item" autocomplete="off">
+    <div class="rt-header rt-panel">
+        <div class="rt-header__info">
+            <div class="rt-header__logo rt-header__item-wrapper--span-2">
+                <img class="rt-header__logo-image-small" src="{{item.img}}" data-edit="img" alt="{{item.name}}" title="{{item.name}}" />
+            </div>
+            <div class="rt-header__item-wrapper--span-4">
+                <span class="rt-header__title">Name</span>
+                <input class="rt-header__input" name="name" type="text" value="{{item.name}}" />
+            </div>
+            <div class="rt-header__item-wrapper--span-2">
+                <span class="rt-header__title">Source</span>
+                <input class="rt-header__input" name="system.source" type="text" value="{{system.source}}" />
+            </div>
+        </div>
+    </div>
+
+    <div class="rt-panel">
+        <div class="rt-settings">
+            {{#if isOrdnance}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Kind</span>
+                    <select class="rt-settings__select" name="system.kind">{{selectOptions ordnanceKinds selected=system.kind}}</select>
+                </div>
+                {{#each (array "warhead" "damage" "role" "availability") as |f|}}
+                    <div class="rt-settings__row">
+                        <span class="rt-settings__label">{{f}}</span>
+                        <input class="rt-settings__input" name="system.{{f}}" type="text" value="{{lookup @root.system f}}" />
+                    </div>
+                {{/each}}
+                {{#each (array "speed" "range" "critRating" "terminalPenetration" "torpedoRating" "craftRating" "squadronSize" "quantity") as |f|}}
+                    <div class="rt-settings__row">
+                        <span class="rt-settings__label">{{f}}</span>
+                        <input class="rt-settings__input" name="system.{{f}}" type="number" data-dtype="Number" value="{{lookup @root.system f}}" />
+                    </div>
+                {{/each}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Ignores void shields</span>
+                    <input type="checkbox" name="system.ignoresShields" {{checked system.ignoresShields}} />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Ignores armour</span>
+                    <input type="checkbox" name="system.ignoresArmour" {{checked system.ignoresArmour}} />
+                </div>
+            {{else if isComplication}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Kind</span>
+                    <select class="rt-settings__select" name="system.kind">{{selectOptions kinds selected=system.kind}}</select>
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Ship Point cost</span>
+                    <input class="rt-settings__input" name="system.spCost" type="number" data-dtype="Number" value="{{system.spCost}}" />
+                </div>
+            {{else}}
+                {{#if isWeapon}}
+                    <div class="rt-settings__row">
+                        <span class="rt-settings__label">Weapon class</span>
+                        <select class="rt-settings__select" name="system.weaponClass">{{selectOptions weaponClasses selected=system.weaponClass}}</select>
+                    </div>
+                    <div class="rt-settings__row">
+                        <span class="rt-settings__label">Location</span>
+                        <select class="rt-settings__select" name="system.location">{{selectOptions locations selected=system.location}}</select>
+                    </div>
+                    <div class="rt-settings__row">
+                        <span class="rt-settings__label">Strength</span>
+                        <input class="rt-settings__input" name="system.strength" type="number" data-dtype="Number" value="{{system.strength}}" />
+                    </div>
+                    <div class="rt-settings__row">
+                        <span class="rt-settings__label">Damage</span>
+                        <input class="rt-settings__input" name="system.damage" type="text" value="{{system.damage}}" />
+                    </div>
+                    <div class="rt-settings__row">
+                        <span class="rt-settings__label">Crit rating (0 = none)</span>
+                        <input class="rt-settings__input" name="system.critRating" type="number" data-dtype="Number" value="{{system.critRating}}" />
+                    </div>
+                    <div class="rt-settings__row">
+                        <span class="rt-settings__label">Range (VU)</span>
+                        <input class="rt-settings__input" name="system.range" type="number" data-dtype="Number" value="{{system.range}}" />
+                    </div>
+                {{else}}
+                    <div class="rt-settings__row">
+                        <span class="rt-settings__label">Category</span>
+                        <input class="rt-settings__input" name="system.category" type="text" value="{{system.category}}" />
+                    </div>
+                    <div class="rt-settings__row">
+                        <span class="rt-settings__label">Essential</span>
+                        <input class="rt-settings__checkbox" name="system.essential" type="checkbox" {{checked system.essential}} />
+                    </div>
+                    <div class="rt-settings__row">
+                        <span class="rt-settings__label">Power generated</span>
+                        <input class="rt-settings__input" name="system.powerGenerated" type="number" data-dtype="Number" value="{{system.powerGenerated}}" />
+                    </div>
+                    <div class="rt-settings__row">
+                        <span class="rt-settings__label">External (uses no Space)</span>
+                        <input class="rt-settings__checkbox" name="system.external" type="checkbox" {{checked system.external}} />
+                    </div>
+                {{/if}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Power used</span>
+                    <input class="rt-settings__input" name="system.powerUsed" type="number" data-dtype="Number" value="{{system.powerUsed}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Space</span>
+                    <input class="rt-settings__input" name="system.space" type="number" data-dtype="Number" value="{{system.space}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Ship Points</span>
+                    <input class="rt-settings__input" name="system.sp" type="number" data-dtype="Number" value="{{system.sp}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Pre-installed by the hull</span>
+                    <input class="rt-settings__checkbox" name="system.preinstalled" type="checkbox" {{checked system.preinstalled}} />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Powered</span>
+                    <input class="rt-settings__checkbox" name="system.powered" type="checkbox" {{checked system.powered}} />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">State</span>
+                    <select class="rt-settings__select" name="system.state">{{selectOptions states selected=system.state}}</select>
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Hull classes</span>
+                    <span class="rt-settings__label">{{#if hullClassesText}}{{hullClassesText}}{{else}}any{{/if}}</span>
+                </div>
+            {{/if}}
+            {{#unless (or isComplication isOrdnance)}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Craftsmanship (BFK pp.17-19)</span>
+                    <select class="rt-settings__select" name="system.craftsmanship">{{selectOptions craftsmanships selected=system.craftsmanship}}</select>
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">{{#if isWeapon}}Statistics changed (Strength, Damage, Crit, Range, Space: Poor and Best pick 2, Good 1){{else}}Good craftsmanship improves (Power or Space){{/if}}</span>
+                    <span>{{#each craftOptions as |o|}}<label><input type="checkbox" class="ship-craft-choice" data-choice="{{o.key}}" {{checked o.checked}} /> {{o.label}}</label> {{/each}}</span>
+                </div>
+            {{/unless}}
+            {{#unless (or isWeapon isOrdnance)}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label" title="Keys: speed, manoeuvrability, detection, armour, armour_fore, hull_integrity, turret_rating, void_shields, morale_max, crew_population_max, crew_rating, macrobattery_damage, power_generated">Modifiers (JSON)</span>
+                    <textarea class="rt-settings__textarea" name="modifiersJson" rows="3">{{modifiersJson}}</textarea>
+                </div>
+            {{/unless}}
+        </div>
+    </div>
+
+    <div class="rt-panel">
+        <h1 class="rt-panel__header">Description</h1>
+        <textarea class="rt-header__textarea" name="system.description" rows="8">{{system.description}}</textarea>
+    </div>
+</form>

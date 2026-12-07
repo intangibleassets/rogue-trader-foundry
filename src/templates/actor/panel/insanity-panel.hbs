@@ -1,0 +1,46 @@
+<div class='rt-panel rt-grid-col-2 rt-grid-row-1'>
+    <h1 class="rt-panel__header">Insanity</h1>
+    <div class="rt-field__wrapper">
+        <span class="rt-field__header">Insanity Points</span>
+        <input class="rt-field__input" data-dtype="Number" type="number" name="system.insanity"
+               value="{{actor.insanity}}" />
+    </div>
+    <div class="rt-roll__controls-3">
+        <button class="mental-fear" type="button" title="Fear test (Core p.294)">Fear test</button>
+        <button class="mental-gain-insanity" type="button" title="Add Insanity and roll the Trauma tests it triggers">+ Insanity</button>
+        <button class="mental-remove-insanity" type="button" title="Remove Insanity for 100 xp a point, down to the current degree (Core p.296)">- Insanity</button>
+    </div>
+    <div class="rt-table--border rt-insanitytable--border">
+        <div class="table-row--head">
+            <div class="table-cell--span2">Mental Disorders</div>
+            <div class="table-cell--last">
+                <label class="rt-control-button item-create" data-type="mentalDisorder">
+                    <span class="rt-control-button__span material-icons">{{defaultVal icon 'add_circle'}}</span>
+                </label>
+            </div>
+        </div>
+        {{#each actor.items as | item |}}
+            {{#if item.isMentalDisorder}}
+                <div class="table-row">
+                    <div class="table-cell--settingstoggle">
+                        <label class="rt-control-button item-edit" data-item-id="{{item.id}}">
+                            <span class="rt-control-button__span material-icons">{{defaultVal icon 'settings'}}</span>
+                        </label>
+                    </div>
+                    <div class="table-cell">
+                        {{> systems/rogue-trader/templates/actor/partial/trait-toggle.hbs toggle=(concat 'description_' item.id) text=item.name}}
+                    </div>
+                    <div class="table-cell">
+                        <label class="rt-control-button item-delete" data-item-id="{{item.id}}">
+                            <span class="rt-control-button__span material-icons">{{defaultVal icon 'delete'}}</span>
+                        </label>
+                    </div>
+                    <div class="table-cell--description description_{{item.id}}" {{hideIfNot
+                        (isExpanded (concat 'description_' item.id ))}}>
+                        <span>{{item.system.description}}</span>
+                    </div>
+                </div>
+            {{/if}}
+        {{/each}}
+    </div>
+</div>

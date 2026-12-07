@@ -1,0 +1,66 @@
+<div class="rt-panel rt-grid-col-4 rt-grid-row-2">
+    <h1 class="rt-panel__header">Origin Path and Career</h1>
+    <div class="rt-table--border rt-origintable--border">
+        <div class="table-row--head">
+            <div class="table-cell">Stage</div>
+            <div class="table-cell">Choice</div>
+            <div class="table-cell--last">&nbsp;</div>
+        </div>
+        {{#each originPath as |item|}}
+            <div class="table-row">
+                <div class="table-cell">{{item.system.stage}}</div>
+                <div class="table-cell">{{item.name}}</div>
+                <div class="table-cell--last">
+                    <a class="creation-apply" data-item-id="{{item.id}}" title="Apply its characteristics, skills, talents and choices">{{#if item.system.applied}}applied{{else}}apply{{/if}}</a>
+                    <label class="rt-control-button item-edit" data-item-id="{{item.id}}"><span class="rt-control-button__span material-icons">edit</span></label>
+                    <label class="rt-control-button item-delete" data-item-id="{{item.id}}"><span class="rt-control-button__span material-icons">delete</span></label>
+                </div>
+            </div>
+        {{else}}
+            <div class="table-row"><div class="table-cell">Drag options from the Origin Path compendium, in path order.</div></div>
+        {{/each}}
+        <div class="table-row">
+            <div class="table-cell">Career</div>
+            <div class="table-cell">{{#if career}}{{career.name}}{{else}}Drag one from the Careers compendium.{{/if}}</div>
+            <div class="table-cell--last">
+                {{#if career}}
+                    <a class="creation-apply" data-item-id="{{career.id}}" title="Apply the starting skills, talents and gear">{{#if career.system.applied}}applied{{else}}apply{{/if}}</a>
+                    <label class="rt-control-button item-edit" data-item-id="{{career.id}}"><span class="rt-control-button__span material-icons">edit</span></label>
+                    <label class="rt-control-button item-delete" data-item-id="{{career.id}}"><span class="rt-control-button__span material-icons">delete</span></label>
+                {{/if}}
+            </div>
+        </div>
+        {{#each alternateRanks as |item|}}
+            <div class="table-row">
+                <div class="table-cell">{{#if (eq item.system.kind "eliteAdvancePackage")}}Elite Advance{{else}}Rank {{#if item.system.takenAtRank}}{{item.system.takenAtRank}}{{else}}?{{/if}}{{/if}}</div>
+                <div class="table-cell">{{item.name}}</div>
+                <div class="table-cell--last">
+                    <a class="creation-apply" data-item-id="{{item.id}}" title="Enter it: grants its entry benefits and opens its advance table">{{#if item.system.applied}}applied{{else}}apply{{/if}}</a>
+                    <label class="rt-control-button item-edit" data-item-id="{{item.id}}"><span class="rt-control-button__span material-icons">edit</span></label>
+                    <label class="rt-control-button item-delete" data-item-id="{{item.id}}"><span class="rt-control-button__span material-icons">delete</span></label>
+                </div>
+            </div>
+        {{/each}}
+    </div>
+    <div class="rt-field__wrapper">
+        <span class="rt-field__span">Ship role (Into the Storm)</span>
+        <select class="rt-field__input" name="system.shipRole"><option value="">None</option>{{selectOptions shipRoles selected=actor.system.shipRole}}</select>
+    </div>
+    <div class="rt-roll__controls-2">
+        <button class="creation-characteristics" type="button" title="Roll 2d10 + base for each characteristic, or point-buy (Core p.14)">Generate characteristics</button>
+        <button class="creation-roll-wounds-fate" type="button" title="Roll once every Origin Path option is applied">Roll starting Wounds and Fate</button>
+        <button class="creation-spend-xp" type="button">Spend experience</button>
+    </div>
+    {{#if actor.system.advances.length}}
+        <h1 class="rt-panel__header">Advances bought</h1>
+        <div class="rt-table--border rt-advancetable--border">
+            {{#each actor.system.advances as |a|}}
+                <div class="table-row">
+                    <div class="table-cell">{{a.label}}</div>
+                    <div class="table-cell">{{a.cost}} XP</div>
+                    <div class="table-cell--last">rank {{a.rank}}</div>
+                </div>
+            {{/each}}
+        </div>
+    {{/if}}
+</div>

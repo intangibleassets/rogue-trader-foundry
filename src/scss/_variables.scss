@@ -1,0 +1,39 @@
+$ink: #1c1814;
+$iron: #2b2724;
+$iron-light: #4a433c;
+$parchment: #efe4c9;
+$parchment-dark: #d9c9a3;
+$blood: #6d1414;
+$blood-dark: #3e0b0b;
+$brass: #8d6b35;
+$brass-light: #b8924f;
+
+$margin-small: 0.25rem;
+$margin-general: 0.5rem;
+$margin-large: 1rem;
+
+$border-color: $iron;
+$border-color-recessed: #6b5f52;
+
+$form-input-disabled: $ink;
+$form-input-foreground: $ink;
+$form-input-background: rgba(141, 107, 53, 0.14);
+$form-input-border: 1px solid rgba(62, 11, 11, 0.45);
+$form-active: rgba(109, 20, 20, 0.12);
+$form-button-background: $iron;
+
+$grid-border: 1px solid $border-color;
+$grid-border-description: 1px dotted $border-color-recessed;
+$grid-border-settings: 2px dashed $iron-light;
+
+$h1-size: 11pt;
+$h2-size: 10.5pt;
+$h3-size: 10pt;
+
+$font-general-medium: 10.5pt;
+$font-alt-medium: 9pt;
+
+$font-family-general: 'Crimson Pro', 'Georgia', serif;
+$font-family-alt: 'Crimson Pro', 'Georgia', serif;
+$font-family-heading: 'Cinzel', 'Crimson Pro', serif;
+$font-family-data: 'Share Tech Mono', 'Consolas', monospace;

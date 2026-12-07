@@ -1,0 +1,36 @@
+<div class="rt-panel rt-grid-col-2 rt-grid-row-2">
+    <div class="rt-table--border rt-skilltable--border">
+        <h1 class="rt-panel__header">Skills</h1>
+        <div class="table-row--head">
+            <div class="table-cell">Name</div>
+            <div class="table-cell">Adv.</div>
+            <div class="table-cell">Char.</div>
+            <div class="table-cell--last">Total</div>
+        </div>
+        {{#each actor.skills as |skill name|}}
+            {{#unless skill.isSpecialist}}
+                <div class="table-row actor-drag" data-item-type="skill" data-item-id="{{name}}">
+                    <div class="table-cell">
+                        <button class="roll-skill" data-skill="{{name}}" type="roll" title="{{#if this.advanced}}Advanced: cannot be tested untrained{{else}}Basic: untrained at half the characteristic{{/if}}">{{localize this.label}}{{#if this.advanced}} (A){{/if}}</button>
+                    </div>
+                    <div class="table-cell">
+                        <select name="system.skills.{{name}}.advance">
+                            {{option "0" this.advance "Untrained"}}
+                            {{option "1" this.advance "Trained"}}
+                            {{option "2" this.advance "+10"}}
+                            {{option "3" this.advance "+20"}}
+                        </select>
+                    </div>
+                    <div class="table-cell">
+                        <select name="system.skills.{{name}}.characteristic">
+                            {{selectOptions (arrayToObject this.characteristics) selected=this.characteristic}}
+                        </select>
+                    </div>
+                    <div class="table-cell--last table-cell--highlight">
+                        <span class="display">{{#if this.untestable}}&ndash;{{else}}{{this.current}}{{/if}}</span>
+                    </div>
+                </div>
+            {{/unless}}
+        {{/each}}
+    </div>
+</div>

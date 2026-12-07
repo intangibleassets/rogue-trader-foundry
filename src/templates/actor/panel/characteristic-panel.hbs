@@ -1,0 +1,47 @@
+<div class="rt-panel rt-grid-col-4 rt-grid-row-2">
+    <h1 class="rt-panel__header">Characteristics</h1>
+    <div class="rt-chartable">
+        <div class="rt-chartable__cell--noborder">&nbsp;</div>
+        <div class="rt-chartable__cell--left">Initial</div>
+        <div class="rt-chartable__cell--left">Advances</div>
+        <div class="rt-chartable__cell--left">Modifier</div>
+        <div class="rt-chartable__cell--left">Current</div>
+        <div class="rt-chartable__cell--left" title="Unnatural multiplier for the bonus: 2 for x2, 3 for x3. 0 means none.">Unnatural &times;</div>
+        <div class="rt-chartable__cell--left">Bonus</div>
+        {{#each actor.characteristics as |characteristic name|}}
+            <div class="rt-chartable__cell--head {{colorCode this.has_bonus this.has_negative}}">
+                <button
+                    class="roll-characteristic actor-drag"
+                    type="roll"
+                    data-item-type="characteristic"
+                    data-item-id="{{name}}"
+                    data-characteristic="{{name}}"
+                >{{this.short}}</button>
+            </div>
+            <div class="rt-chartable__cell {{colorCode this.has_bonus this.has_negative}}">
+                <input name="system.characteristics.{{name}}.base" data-dtype="Number" type="number" value="{{this.base}}" />
+            </div>
+            <div class="rt-chartable__cell {{colorCode this.has_bonus this.has_negative}}">
+                <select name="system.characteristics.{{name}}.advance">
+                    {{option "0" this.advance "None"}}
+                    {{option "1" this.advance "Simple"}}
+                    {{option "2" this.advance "Intermediate"}}
+                    {{option "3" this.advance "Trained"}}
+                    {{option "4" this.advance "Expert"}}
+                </select>
+            </div>
+            <div class="rt-chartable__cell {{colorCode this.has_bonus this.has_negative}}">
+                <input class="rt-field__input" name="system.characteristics.{{name}}.modifier" data-dtype="Number" type="number" value="{{this.modifier}}" />
+            </div>
+            <div class="rt-chartable__cell rt-chartable__cell--highlight {{colorCode this.has_bonus this.has_negative}}">
+                <span class="display">{{this.total}}</span>
+            </div>
+            <div class="rt-chartable__cell {{colorCode this.has_bonus this.has_negative}}">
+                <input class="rt-field__input" name="system.characteristics.{{name}}.unnatural" data-dtype="Number" type="number" value="{{this.unnatural}}" />
+            </div>
+            <div class="rt-chartable__cell {{colorCode this.has_bonus this.has_negative}}">
+                <span class="display">{{this.bonus}}</span>
+            </div>
+        {{/each}}
+    </div>
+</div>

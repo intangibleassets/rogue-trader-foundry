@@ -1,0 +1,110 @@
+{{rtlog this}}
+<div class="dialog-content">
+    <form class="rt-wrapper" autocomplete="off">
+        <div class="rt-attack">
+            {{> systems/rogue-trader/templates/prompt/partial/attack-header.hbs actor=this.sourceActor title="Psychic Power"}}
+
+            {{#if powerSelect}}
+                {{> systems/rogue-trader/templates/prompt/partial/attack-selection-table.hbs rows=psychicPowers selectClass="power-select"}}
+            {{else}}
+                <div class="rt-panel rt-grid-col-6">
+                    <div class="rt-field__wrapper">
+                        <span class="rt-field__span">Power</span>
+                        <span class="rt-field__span">{{power.name}}</span>
+                    </div>
+                    {{#each power.items as |item|}}
+                        {{#if item.isAttackSpecial}}
+                            <div class="rt-field__wrapper">
+                                <span class="rt-field__span">Special</span>
+                                <span class="rt-field__span">{{item.name}}</span>
+                            </div>
+                        {{/if}}
+                    {{/each}}
+                </div>
+            {{/if}}
+
+            <div class="rt-panel rt-grid-col-6">
+                <div class="rt-header">
+                    <div class="rt-header__info">
+                        <div class="rt-header__item-wrapper--span-4 rt-header__borderless">
+                            <span class="rt-header__subtitle">Focus Power</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Base ({{baseChar}})</span>
+                    <span class="rt-field__span">{{baseTarget}}</span>
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Strength</span>
+                    <select class="rt-field__input" name="strength">{{selectOptions strengths selected=strength}}</select>
+                </div>
+                {{#if (eq strength "push")}}
+                    <div class="rt-field__wrapper">
+                        <span class="rt-field__span">Push by (max {{pushMax}})</span>
+                        <input class="rt-field__input" type="number" data-dtype="Number" name="push" value="{{push}}" min="1" max="{{pushMax}}" />
+                    </div>
+                {{/if}}
+                {{#if untouchableNote}}<div class="rt-field__wrapper"><span class="rt-field__span">{{untouchableNote}}</span></div>{{/if}}
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Effective Psy Rating</span>
+                    <span class="rt-field__span">{{pr}} (+{{prBonus}} included above)</span>
+                </div>
+            </div>
+            <div class="rt-panel rt-grid-col-6">
+                <div class="rt-header">
+                    <div class="rt-header__info">
+                        <div class="rt-header__item-wrapper--span-4 rt-header__borderless">
+                            <span class="rt-header__subtitle">Modifiers</span>
+                        </div>
+                    </div>
+                </div>
+                {{#with this.modifiers}}
+                    <div class="rt-field__wrapper">
+                        <span class="rt-field__span">Difficulty</span>
+                        <select class="rt-field__input" name="modifiers.difficulty">
+                            {{selectOptions @root.difficulties selected=difficulty}}
+                        </select>
+                    </div>
+                    <div class="rt-field__wrapper">
+                        <span class="rt-field__span">Modifier</span>
+                        <input class="rt-field__input" type="number" data-dtype="Number" name="modifiers.modifier" value="{{modifier}}" />
+                    </div>
+                {{/with}}
+            </div>
+            <div class="rt-panel spacer rt-grid-col-6">
+                <div class="rt-header">
+                    <div class="rt-header__info">
+                        <div class="rt-header__item-wrapper--span-4 rt-header__borderless">
+                            <span class="rt-header__subtitle">Target</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Distance</span>
+                    <input class="rt-field__input" type="number" data-dtype="Number" name="distance" id="distance" value="{{this.distance}}" />
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Range Type</span>
+                    <span class="rt-field__span">{{rangeName}}</span>
+                </div>
+                <div class="rt-field__wrapper">
+                    <span class="rt-field__span">Max Range</span>
+                    <span class="rt-field__span">{{maxRange}}m</span>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="dialog-buttons">
+    <button class="dialog-button roll default" data-button="roll" id="power-roll">
+        <i class="rt-material">casino</i>
+        Roll
+    </button>
+    <button class="dialog-button cancel" data-button="cancel" id="power-cancel">
+        <i class="rt-material">close</i>
+        Cancel
+    </button>
+</div>

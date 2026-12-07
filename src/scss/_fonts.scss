@@ -1,0 +1,63 @@
+* {
+    font-family: $font-family-general;
+    font-size: $font-general-medium;
+
+    .fas {
+        font-family: "Font Awesome 6 Pro" !important;
+        --font-family-classic: "Font Awesome 6 Pro" !important;
+    }
+
+    .material-icons {
+        font-family: "Material Icons" !important;
+    }
+}
+
+button,
+button[type='roll'],
+input[type='text'],
+input[type='number'],
+select,
+option,
+textarea,
+label,
+span.display {
+    font-family: $font-family-alt;
+    font-size: $font-general-medium;
+}
+
+span.display,
+.rt-roll__value,
+.rt-roll__result {
+    font-family: $font-family-data;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    padding: 0;
+    font-family: $font-family-heading;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: $blood-dark;
+}
+
+h1 {
+    font-size: $h1-size;
+}
+
+h2 {
+    font-size: $h2-size;
+}
+
+h3 {
+    font-size: $h3-size;
+}
+
+.mt-5 {
+    margin-top: 5px;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}

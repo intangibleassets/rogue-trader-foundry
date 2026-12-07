@@ -1,0 +1,31 @@
+<div class="rt-panel rt-grid-col-6">
+    <div class="rt-table--border rt-attackprompttable--border">
+        <div class="table-row--head">
+            <div class="table-cell"></div>
+            <div class="table-cell"></div>
+            <div class="table-cell--last"></div>
+        </div>
+        {{#each rows as |row|}}
+            <div class="table-row">
+                <div class="table-cell--left">
+                    <input
+                        class="table-cell--checkbox {{../selectClass}}"
+                        type="checkbox"
+                        data-dtype="Boolean"
+                        {{checked row.isSelected}}
+                        name="{{row.id}}"
+                    />
+                </div>
+                <div class="table-cell">
+                    <div class="display">{{row.name}}</div>
+                    {{#if row.items}}
+                        <div class="table-cell--description">- {{#each row.items as |item|}}{{item.name}} - {{/each}}</div>
+                    {{/if}}
+                </div>
+                <div class="table-cell">
+                    <img class="rt-field__image" alt="{{row.name}}" src="{{row.img}}" />
+                </div>
+            </div>
+        {{/each}}
+    </div>
+</div>

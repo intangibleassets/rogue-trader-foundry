@@ -1,0 +1,86 @@
+{
+  "id": "rogue-trader",
+  "title": "Warhammer 40,000: Rogue Trader",
+  "description": "Unofficial, fan-made game system for playing Rogue Trader in Foundry VTT. Derived from the Dark Heresy 2nd Edition system by Matt Keathley. Not affiliated with or endorsed by Games Workshop or Fantasy Flight Games. Includes no rulebook content: you need your own copy of the books.",
+  "version": "0.1.1",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14.368"
+  },
+  "authors": [
+    {
+      "name": "intangibleassets",
+      "url": "https://github.com/intangibleassets"
+    },
+    {
+      "name": "Matt Keathley (original Dark Heresy 2nd Edition system)",
+      "url": "https://github.com/mrkeathley/dark-heresy-2nd-vtt"
+    }
+  ],
+  "esmodules": [
+    "module/rogue-trader.mjs"
+  ],
+  "styles": [
+    "css/rogue-trader.css"
+  ],
+  "documentTypes": {
+    "Actor": {
+      "explorer": {},
+      "npc": {},
+      "vehicle": {},
+      "starship": {},
+      "dynasty": {}
+    },
+    "Item": {
+      "ammunition": {},
+      "armour": {},
+      "armourModification": {},
+      "attackSpecial": {},
+      "consumable": {},
+      "criticalInjury": {},
+      "cybernetic": {},
+      "drug": {},
+      "enemy": {},
+      "forceField": {},
+      "gear": {},
+      "journalEntry": {},
+      "malignancy": {},
+      "mentalDisorder": {},
+      "mutation": {},
+      "peer": {},
+      "psychicPower": {},
+      "storageLocation": {},
+      "talent": {},
+      "tool": {},
+      "trait": {},
+      "weapon": {},
+      "weaponModification": {},
+      "shipComponent": {},
+      "shipWeapon": {},
+      "shipComplication": {},
+      "endeavour": {},
+      "misfortune": {},
+      "originPath": {},
+      "career": {},
+      "navigatorPower": {},
+      "alternateRank": {},
+      "colony": {},
+      "dynastyAsset": {},
+      "faction": {},
+      "ordnance": {}
+    }
+  },
+  "packs": [],
+  "grid": {
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "wounds",
+  "secondaryTokenAttribute": "fate",
+  "license": "LICENSE.txt",
+  "url": "https://github.com/intangibleassets/rogue-trader-foundry",
+  "manifest": "https://github.com/intangibleassets/rogue-trader-foundry/releases/latest/download/system.json",
+  "download": "https://github.com/intangibleassets/rogue-trader-foundry/releases/download/v0.1.1/rogue-trader.zip",
+  "bugs": "https://github.com/intangibleassets/rogue-trader-foundry/issues",
+  "readme": "https://github.com/intangibleassets/rogue-trader-foundry#readme"
+}

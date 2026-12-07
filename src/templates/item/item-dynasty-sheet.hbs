@@ -1,0 +1,208 @@
+<form class="rt-wrapper rt-item" autocomplete="off">
+    <div class="rt-header rt-panel">
+        <div class="rt-header__info">
+            <div class="rt-header__logo rt-header__item-wrapper--span-2">
+                <img class="rt-header__logo-image-small" src="{{item.img}}" data-edit="img" alt="{{item.name}}" title="{{item.name}}" />
+            </div>
+            <div class="rt-header__item-wrapper--span-4">
+                <span class="rt-header__title">Name</span>
+                <input class="rt-header__input" name="name" type="text" value="{{item.name}}" />
+            </div>
+        </div>
+    </div>
+    <div class="rt-panel">
+        <div class="rt-settings">
+            {{#if isColony}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Type</span>
+                    <select class="rt-settings__select" name="system.colonyType">{{selectOptions colonyTypes selected=system.colonyType}}</select>
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Status</span>
+                    <select class="rt-settings__select" name="system.status">{{selectOptions colonyStatuses selected=system.status}}</select>
+                </div>
+                {{#each system.characteristics as |value key|}}
+                    <div class="rt-settings__row">
+                        <span class="rt-settings__label">{{key}} (before upgrades)</span>
+                        <input class="rt-settings__input" name="system.characteristics.{{key}}" type="number" data-dtype="Number" value="{{value}}" />
+                    </div>
+                {{/each}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Leader</span>
+                    <input class="rt-settings__input" name="system.leader" type="text" value="{{system.leader}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Leader's best Int, Per or Fel bonus</span>
+                    <input class="rt-settings__input" name="system.leaderBonus" type="number" data-dtype="Number" value="{{system.leaderBonus}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Representative</span>
+                    <input class="rt-settings__input" name="system.representative" type="text" value="{{system.representative}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">By contract</span>
+                    <input type="checkbox" name="system.contract" {{checked system.contract}} />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Extra contract share (renegotiated)</span>
+                    <input class="rt-settings__input" name="system.contractExtra" type="number" data-dtype="Number" value="{{system.contractExtra}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Harvesting</span>
+                    <input class="rt-settings__input" name="system.harvesting" type="text" value="{{system.harvesting}}" placeholder="Resource" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Resource Abundance (falls each harvest)</span>
+                    <input class="rt-settings__input" name="system.abundance" type="number" data-dtype="Number" value="{{system.abundance}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Exploiting its signature resource (Research: organics, archeotech, xenos ruins; Mining: minerals)</span>
+                    <input type="checkbox" name="system.specialResource" {{checked system.specialResource}} />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Grew and awaits new infrastructure (-1 Complacency)</span>
+                    <input type="checkbox" name="system.awaitingInfrastructure" {{checked system.awaitingInfrastructure}} />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Bonus to next growth roll</span>
+                    <input class="rt-settings__input" name="system.growthBonus" type="number" data-dtype="Number" value="{{system.growthBonus}}" />
+                </div>
+                {{#each upgradeList as |u|}}
+                    <div class="rt-settings__row">
+                        <span class="rt-settings__label">{{u.label}}{{#if u.characteristic}} ({{u.characteristic}}){{/if}}</span>
+                        {{#if (eq u.kind "infrastructure")}}<a class="colony-toggle-disrupted" data-index="{{u.index}}">{{#if u.disrupted}}disrupted{{else}}working{{/if}}</a>{{/if}}
+                        <a class="colony-remove-upgrade" data-index="{{u.index}}">remove</a>
+                    </div>
+                {{/each}}
+            {{else if isEndeavour}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Size</span>
+                    <select class="rt-settings__select" name="system.size">{{selectOptions sizes selected=system.size}}</select>
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Achievement Points needed</span>
+                    <input class="rt-settings__input" name="system.achievementPointsRequired" type="number" data-dtype="Number" value="{{system.achievementPointsRequired}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Achievement Points earned</span>
+                    <input class="rt-settings__input" name="system.achievementPoints" type="number" data-dtype="Number" value="{{system.achievementPoints}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Profit Factor reward</span>
+                    <input class="rt-settings__input" name="system.reward" type="number" data-dtype="Number" value="{{system.reward}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Themes</span>
+                    <input class="rt-settings__input" name="system.themes" type="text" value="{{system.themes}}" placeholder="Trade, Military, Exploration, Criminal, Creed" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Status</span>
+                    <select class="rt-settings__select" name="system.status">{{selectOptions endeavourStatuses selected=system.status}}</select>
+                </div>
+            {{else if isAsset}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Category</span>
+                    <select class="rt-settings__select" name="system.category">{{selectOptions assetCategories selected=system.category}}</select>
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Type</span>
+                    <input class="rt-settings__input" name="system.kind" type="text" value="{{system.kind}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Location</span>
+                    <input class="rt-settings__input" name="system.location" type="text" value="{{system.location}}" />
+                </div>
+                {{#unless (eq system.category "renown")}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">{{#if (eq system.category "liquid")}}Liquid Factor held{{else}}Profit Factor{{/if}}</span>
+                    <input class="rt-settings__input" name="system.value" type="number" step="any" data-dtype="Number" value="{{system.value}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Income per quarter</span>
+                    <input class="rt-settings__input" name="system.income" type="text" value="{{system.income}}" />
+                </div>
+                {{/unless}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Legitimacy modifier</span>
+                    <input class="rt-settings__input" name="system.legitimacy" type="number" step="any" data-dtype="Number" value="{{system.legitimacy}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Renown</span>
+                    <input class="rt-settings__input" name="system.renown" type="number" step="any" data-dtype="Number" value="{{system.renown}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Renown floor</span>
+                    <input class="rt-settings__input" name="system.renownFloor" type="number" step="any" data-dtype="Number" value="{{system.renownFloor}}" />
+                </div>
+                {{#if (eq system.category "liquid")}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Renown per LF held</span>
+                    <input class="rt-settings__input" name="system.renownPerValue" type="number" step="any" data-dtype="Number" value="{{system.renownPerValue}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Factions that pay double for it</span>
+                    <input class="rt-settings__input" name="system.valuedBy" type="text" value="{{system.valuedBy}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Immune to quarterly corruption</span>
+                    <input type="checkbox" name="system.immuneToCorruption" {{checked system.immuneToCorruption}} />
+                </div>
+                {{/if}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Counts toward Renown and Legitimacy</span>
+                    <input type="checkbox" name="system.countsForStanding" {{checked system.countsForStanding}} />
+                </div>
+            {{else if isFaction}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Group</span>
+                    <input class="rt-settings__input" name="system.group" type="text" value="{{system.group}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Opinion of the dynasty</span>
+                    <select class="rt-settings__select" name="system.opinion">{{selectOptions opinions selected=system.opinion}}</select>
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Leader</span>
+                    <input class="rt-settings__input" name="system.leader" type="text" value="{{system.leader}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Known power holders and contacts</span>
+                    <input class="rt-settings__input" name="system.contacts" type="text" value="{{system.contacts}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Primary goal</span>
+                    <input class="rt-settings__input" name="system.goal" type="text" value="{{system.goal}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Known allies</span>
+                    <input class="rt-settings__input" name="system.allies" type="text" value="{{system.allies}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Known enemies</span>
+                    <input class="rt-settings__input" name="system.enemies" type="text" value="{{system.enemies}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Notes</span>
+                    <input class="rt-settings__input" name="system.notes" type="text" value="{{system.notes}}" />
+                </div>
+            {{else}}
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Severity</span>
+                    <select class="rt-settings__select" name="system.severity">{{selectOptions severities selected=system.severity}}</select>
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Profit Factor lost</span>
+                    <input class="rt-settings__input" name="system.profitFactorLoss" type="number" data-dtype="Number" value="{{system.profitFactorLoss}}" />
+                </div>
+                <div class="rt-settings__row">
+                    <span class="rt-settings__label">Status</span>
+                    <select class="rt-settings__select" name="system.status">{{selectOptions misfortuneStatuses selected=system.status}}</select>
+                </div>
+            {{/if}}
+        </div>
+    </div>
+    <div class="rt-panel">
+        <h1 class="rt-panel__header">{{#if isEndeavour}}Objectives and notes{{else}}Details{{/if}}</h1>
+        <div class="rt-description-editor">{{editor enrichedDescription target="system.description" button=true editable=editable engine="prosemirror"}}</div>
+    </div>
+</form>

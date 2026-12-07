@@ -1,0 +1,40 @@
+{
+  "name": "rogue-trader",
+  "version": "0.1.1",
+  "description": "Warhammer 40,000: Rogue Trader for Foundry VTT",
+  "scripts": {
+    "version": "json -I -f package.json -e \"this.version='$npm_config_next'\" && json -I -f src/system.json -e \"this.version='$npm_config_next'\"",
+    "clean": "gulp clean",
+    "build": "gulp build",
+    "packs": "gulp packs",
+    "scss": "gulp scss",
+    "watch": "gulp",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "snapshot": "node tests/snapshot.mjs"
+  },
+  "browserslist": [
+    "last 3 versions"
+  ],
+  "author": "intangibleassets",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "devDependencies": {
+    "@typhonjs-fvtt/eslint-config-foundry.js": "0.8.0",
+    "eslint": "8.27.0",
+    "eslint-config-prettier": "8.5.0",
+    "eslint-plugin-prettier": "4.2.1",
+    "gulp": "4.0.2",
+    "gulp-autoprefixer": "8.0.0",
+    "gulp-clean": "0.4.0",
+    "gulp-sass": "5.1.0",
+    "gulp-zip": "5.1.0",
+    "js-yaml": "4.1.0",
+    "json": "11.0.0",
+    "prettier": "2.7.1",
+    "sass": "1.56.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/intangibleassets/rogue-trader-foundry.git"
+  }
+}
